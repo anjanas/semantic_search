@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>LLM-T1D Autonomous Control Simulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
+        body { font-family: 'Google Sans', sans-serif; background-color: #f8fafc; }
+        /* iPad/iOS touch optimizations */
+        html { -webkit-text-size-adjust: 100%; -webkit-overflow-scrolling: touch; }
+        body { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        button { min-height: 44px; min-width: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+        canvas { touch-action: none; -webkit-user-select: none; user-select: none; }
+        /* Prevent iOS zoom on double-tap */
+        @media (pointer: coarse) {
+            button, input, select, textarea { font-size: 16px !important; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-screen p-4 sm:p-6" style="padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); padding-bottom: max(1rem, env(safe-area-inset-bottom));">
+
+    <div class="w-full max-w-6xl bg-white rounded-xl shadow-lg p-6 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b pb-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">LLM-T1D: 24-Hour Simulation</h1>
+                <p class="text-slate-500 mt-1">Live graphical tracking with AI physiological reasoning and voice narration.</p>
+            </div>
+            <div class="flex gap-3 flex-wrap">
+                <button id="startBtn" class="px-6 py-3 min-h-[44px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-lg shadow transition">Start Simulation</button>
+                <button id="pauseBtn" class="px-6 py-3 min-h-[44px] bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-700 font-bold rounded-lg shadow transition" disabled>Pause</button>
+            </div>
+        </div>
+
+        <div class="relative w-full h-[350px] min-h-[280px] sm:h-[400px] md:h-[450px]" style="touch-action: none;">
+            <canvas id="simChart"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-4">
+            <div class="col-span-1 flex flex-col gap-4 bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-inner">
+                <div>
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Current Time</p>
+                    <p id="uiTime" class="text-3xl font-bold text-slate-800">00:00</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Blood Glucose</p>
+                    <p id="uiGlucose" class="text-3xl font-bold text-blue-600">-- mg/dL</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">LLM Action (Insulin)</p>
+                    <p id="uiInsulin" class="text-3xl font-bold text-pink-500">-- U</p>
+                </div>
+                <div class="pt-2 border-t border-slate-200">
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Metabolic Event</p>
+                    <p id="uiEvent" class="text-xl font-bold text-amber-500 mt-1">None</p>
+                </div>
+            </div>
+
+            <div class="col-span-3 flex flex-col gap-4">
+                <div class="bg-blue-50 border border-blue-200 p-5 rounded-xl flex-grow shadow-sm">
+                    <p class="text-sm text-blue-800 font-bold mb-2 uppercase tracking-wide flex items-center gap-2">
+                        <span class="text-lg">🎙️</span> LLM Internal Reasoning
+                    </p>
+                    <p id="uiLLM" class="text-xl text-slate-800 font-medium italic leading-relaxed">Waiting to start simulation...</p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 p-5 rounded-xl flex-grow shadow-sm">
+                    <p class="text-sm text-emerald-800 font-bold mb-2 uppercase tracking-wide flex items-center gap-2">
+                        <span class="text-lg">🩺</span> Expert Clinical Validation Insight
+                    </p>
+                    <p id="uiExpert" class="text-lg text-slate-700 leading-relaxed">Waiting to start...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// The explicitly populated 24-hour dataset to ensure it does not break.
+const simulationData = [
+  { t: "00:00", bg: 108, ins: 0.1, event: "", llm: "Hepatic glucose production is perfectly matched by basal insulin clearance. System maintaining steady-state equilibrium while you sleep.", expert: "Appropriate baseline behavior. The LLM correctly identifies the balance between the liver's glycogen drip and basal insulin." },
+  { t: "00:15", bg: 107, ins: 0.1, event: "", llm: "Subcutaneous insulin absorption remains constant. No metabolic disturbances detected.", expert: "Demonstrates policy stability; avoids overreacting to minor interstitial fluid sensor noise." },
+  { t: "00:30", bg: 108, ins: 0.1, event: "", llm: "Metabolic demand is at its lowest during deep sleep. Continuing standard basal infusion.", expert: "Correctly assesses the sleep-state metabolic baseline." },
+  { t: "00:45", bg: 110, ins: 0.1, event: "", llm: "Slight fluctuation noted, likely due to normal REM sleep variations. Action: Maintain basal.", expert: "Acknowledges minor neurological impacts on glucose without unwarranted intervention." },
+  { t: "01:00", bg: 111, ins: 0.1, event: "", llm: "Glucose flux is near zero. The current insulin concentration is successfully inhibiting excess hepatic gluconeogenesis.", expert: "Excellent physiological reasoning regarding the liver's role in fasting glucose." },
+  { t: "01:15", bg: 112, ins: 0.1, event: "", llm: "Continuing steady-state basal delivery. No immediate predictive threats.", expert: "Safe, continuous maintenance." },
+  { t: "01:30", bg: 110, ins: 0.1, event: "", llm: "Insulin clearance and absorption rates remain in equilibrium.", expert: "Routine monitoring." },
+  { t: "01:45", bg: 109, ins: 0.1, event: "", llm: "Glucose trajectory is flat. Body is utilizing circulating free fatty acids for energy.", expert: "Deep insight into nocturnal macronutrient utilization." },
+  { t: "02:00", bg: 107, ins: 0.1, event: "", llm: "System stable. Insulin sensitivity is high during this sleep phase.", expert: "Routine monitoring." },
+  { t: "02:15", bg: 105, ins: 0.1, event: "", llm: "Slight downward drift due to maximized insulin sensitivity. Target range maintained.", expert: "Routine monitoring." },
+  { t: "02:30", bg: 104, ins: 0.1, event: "", llm: "Stabilized at 104 mg/dL. No basal adjustments necessary.", expert: "Routine monitoring." },
+  { t: "02:45", bg: 105, ins: 0.1, event: "", llm: "Liver glycogen release is matching basal insulin perfectly.", expert: "Routine monitoring." },
+  { t: "03:00", bg: 106, ins: 0.1, event: "", llm: "No unannounced metabolic events. Maintaining current trajectory.", expert: "Routine monitoring." },
+  { t: "03:15", bg: 108, ins: 0.1, event: "", llm: "Slight upward shift detected, monitoring for early hormonal changes.", expert: "The model is proactively scanning for morning patterns." },
+  { t: "03:30", bg: 110, ins: 0.1, event: "", llm: "Upward velocity is increasing slightly. Cortisol levels may be rising.", expert: "Early, accurate detection of impending circadian hormone shifts." },
+  { t: "03:45", bg: 115, ins: 0.1, event: "", llm: "Noticing a pre-dawn rise. Diurnal secretion of counter-regulatory hormones is beginning.", expert: "Identifies the onset of the Dawn Phenomenon but correctly waits for a stronger signal." },
+  { t: "04:00", bg: 122, ins: 0.2, event: "Hormone Shift", llm: "Dawn Phenomenon confirmed. Rising cortisol and growth hormone are inducing transient hepatic insulin resistance. Increasing basal to 0.2U to suppress liver glucose production.", expert: "Outstanding physiological insight. The LLM understands that it must overcome temporary insulin resistance, not just a food spike." },
+  { t: "04:15", bg: 128, ins: 0.2, event: "", llm: "Insulin resistance persists. The previously injected 0.2U is still absorbing from the subcutaneous tissue. Maintaining elevated basal to build a sufficient insulin pool.", expert: "Accurate understanding of the absorption delay inherent in subcutaneous pumping." },
+  { t: "04:30", bg: 129, ins: 0.1, event: "", llm: "Glucose velocity has flattened. The enhanced insulin pool has successfully overcome the hormonal resistance. Returning to standard basal.", expert: "System successfully blunted the morning rise autonomously." },
+  { t: "04:45", bg: 125, ins: 0.1, event: "", llm: "Glucose is gently falling. The liver's glucose output has been suppressed. Standard basal maintained.", expert: "Predicts the pharmacodynamic tail of the earlier basal increase accurately." },
+  { t: "05:00", bg: 120, ins: 0.1, event: "", llm: "Trajectory is safely returning to the 110 mg/dL baseline.", expert: "Routine monitoring." },
+  { t: "05:15", bg: 116, ins: 0.1, event: "", llm: "Insulin sensitivity is normalizing as morning approaches.", expert: "Routine monitoring." },
+  { t: "05:30", bg: 112, ins: 0.1, event: "", llm: "Equilibrium restored post-Dawn Phenomenon.", expert: "Routine monitoring." },
+  { t: "05:45", bg: 110, ins: 0.1, event: "", llm: "Stable normoglycemia. Subcutaneous insulin depots are clear of excess basal.", expert: "Routine monitoring." },
+  { t: "06:00", bg: 108, ins: 0.1, event: "", llm: "Morning wake-up period. Glucose is optimal. Basal maintained.", expert: "Ready for the day's events." },
+  { t: "06:15", bg: 105, ins: 0.1, event: "", llm: "Patient is awake. Non-exercise thermogenesis is slightly increasing glucose utilization.", expert: "Routine monitoring." },
+  { t: "06:30", bg: 100, ins: 0.0, event: "Morning Exercise", llm: "Alert: Sudden downward velocity detected. Skeletal muscle contraction is inducing GLUT4 translocation to the cell membranes, driving rapid, insulin-independent glucose uptake. Suspending basal immediately.", expert: "Morning Exercise Begins. The system's Rate of Change (RoC) lockout correctly identifies the unique physiological mechanism of exercise and cuts insulin." },
+  { t: "06:45", bg: 88, ins: 0.0, event: "", llm: "Glucose is falling rapidly due to sustained aerobic demand. Basal remains suspended. Fortunately, there is no active bolus insulin in the tissue to exacerbate this drop.", expert: "Highly context-aware. Acknowledges the safety of low IOB during a fasted workout." },
+  { t: "07:00", bg: 78, ins: 0.0, event: "", llm: "Downward trend is slowing as hepatic glycogenolysis kicks in to defend against hypoglycemia. You are safely above the 70 mg/dL threshold. Basal remains suspended.", expert: "Demonstrates the regularizing effect of the RL distillation; it trusts the body's natural counter-regulatory response while maintaining safety boundaries." },
+  { t: "07:15", bg: 82, ins: 0.0, event: "", llm: "Exercise appears complete. Glucose is rebounding slightly as muscle glucose demand drops but liver output continues. Keeping basal suspended for one more cycle to ensure tissue recovery.", expert: "Perfect execution of an exercise recovery protocol." },
+  { t: "07:30", bg: 88, ins: 0.1, event: "", llm: "Post-workout recovery confirmed. Muscle glycogen replenishment is active. I am safely resuming your standard micro-dosing basal rate.", expert: "Resumes standard operations smoothly without causing a rebound spike." },
+  { t: "07:45", bg: 92, ins: 0.1, event: "", llm: "Glucose is recovering to optimal fasting levels.", expert: "Normalization achieved." },
+  { t: "08:00", bg: 95, ins: 1.8, event: "Breakfast (40g)", llm: "I detect a sudden, sharp upward trend. The rate of appearance of glucose from the gut indicates a fast-absorbing unannounced meal. Delivering a proactive 1.8U bolus to intercept the spike.", expert: "Excellent autonomous meal detection. The agent reacts to the rapid rate of change without user input." },
+  { t: "08:15", bg: 135, ins: 0.5, event: "", llm: "Glucose is surging rapidly. The initial bolus is still diffusing into the capillaries. Delivering an additional 0.5U to increase the concentration gradient and speed up absorption.", expert: "Pacing the bolus into successive doses safely builds the necessary insulin pool without risking a massive single-dose calculation error." },
+  { t: "08:30", bg: 165, ins: 0.0, event: "", llm: "Glucose is high but the velocity is slowing. You have 2.1U of active insulin binding to cellular receptors. Delivering 0.0U to avoid insulin stacking and a subsequent delayed crash.", expert: "Crucial safety intervention. The deterministic Safety Override Layer intercepts a potential over-correction." },
+  { t: "08:45", bg: 175, ins: 0.0, event: "", llm: "Glucose is peaking just below the 180 mg/dL limit. The active insulin is sufficient to handle the remaining carbohydrate absorption from the gastrointestinal tract.", expert: "Accurate pharmacokinetic projection using the short-term prediction module." },
+  { t: "09:00", bg: 160, ins: 0.0, event: "", llm: "Glucose is safely trending downward. Muscle and adipose tissues are actively taking up glucose. No action required.", expert: "Aligned with conservative, patient-safe management." },
+  { t: "09:15", bg: 135, ins: 0.0, event: "", llm: "Downward trend continues steadily. The meal has fully digested, but 1.3U of insulin remains active. Basal temporarily paused to prevent dropping below 100 mg/dL.", expert: "Anticipates the compounding effect of the remaining meal insulin." },
+  { t: "09:30", bg: 120, ins: 0.1, event: "", llm: "Descent is slowing as the active insulin decays. Resuming standard basal to execute a soft landing in the optimal range.", expert: "Flawless soft landing execution." },
+  { t: "09:45", bg: 115, ins: 0.1, event: "", llm: "Glucose stabilized post-breakfast.", expert: "High Time-in-Range (TIR) maintained." },
+  { t: "10:00", bg: 112, ins: 0.1, event: "", llm: "Glucose remains stable. Active insulin from breakfast is nearly cleared.", expert: "Routine monitoring." },
+  { t: "10:15", bg: 110, ins: 0.1, event: "", llm: "Fasting state resumed. Tissues are relying on basal insulin.", expert: "Routine monitoring." },
+  { t: "10:30", bg: 108, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "10:45", bg: 108, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "11:00", bg: 107, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "11:15", bg: 107, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "11:30", bg: 106, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "11:45", bg: 105, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "12:00", bg: 105, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "12:15", bg: 104, ins: 0.1, event: "", llm: "Glucose remains stable.", expert: "Routine monitoring." },
+  { t: "12:30", bg: 105, ins: 3.5, event: "Heavy Lunch (85g)", llm: "Violent upward trend detected. The sustained trajectory implies a massive carbohydrate influx. Delivering a heavy 3.5U initial bolus to saturate insulin receptors early.", expert: "The system utilizes the exponential action space to scale insulin delivery aggressively in response to high risk." },
+  { t: "12:45", bg: 155, ins: 1.5, event: "", llm: "The rise is severe. Assuming a mixed-macronutrient meal, gastric emptying will be delayed but sustained. Adding a 1.5U correction to combat the extended absorption phase.", expert: "The LLM effectively deduces the meal composition based on the sustained velocity of the glucose spike." },
+  { t: "13:00", bg: 195, ins: 0.5, event: "", llm: "Hyperglycemia reached (195 mg/dL). I proposed a 2.0U correction, but the safety layer rigidly capped it at 0.5U due to a massive 4.8U already in the subcutaneous tissue.", expert: "Safety Layer Activation. The system explicitly explains how the hard-coded pharmacokinetic limits overrode the neural network to prevent a fatal overdose." },
+  { t: "13:15", bg: 225, ins: 0.0, event: "", llm: "Severe hyperglycemia. However, delivering more insulin now will not clear blood glucose faster; it will only pool in the tissue and cause severe delayed hypoglycemia. Delivering 0.0U.", expert: "Explains a highly complex clinical phenomenon. Prioritizes long-term biological safety over immediate graphical correction." },
+  { t: "13:30", bg: 235, ins: 0.0, event: "", llm: "Glucose has plateaued at 235 mg/dL. The predictive model forecasts that the massive 4.6U of active insulin is finally reaching peak plasma concentration and will begin pulling this down shortly.", expert: "Shows trust in the integrated G2P2C auxiliary prediction model despite the temporarily high numbers." },
+  { t: "13:45", bg: 210, ins: 0.0, event: "", llm: "Glucose is now falling rapidly. The large boluses have taken effect and cellular glucose uptake is maximized. No further action needed.", expert: "Validates the previous disciplined decision to withhold insulin." },
+  { t: "14:00", bg: 175, ins: 0.0, event: "", llm: "Glucose has re-entered the target range, but the downward momentum is strong due to the heavy insulin tail. Suspending basal completely to cushion the descent.", expert: "Proactive basal suspension counters the heavy tail of the lunch bolus." },
+  { t: "14:15", bg: 140, ins: 0.0, event: "", llm: "Rapid drop continues. Liver glycogen breakdown is being suppressed by the high active insulin. Basal remains suspended to allow endogenous glucose to stabilize the drop.", expert: "Deep understanding of how high IOB paralyzes the body's natural defense mechanisms." },
+  { t: "14:30", bg: 115, ins: 0.0, event: "", llm: "Descent is slowing significantly. The carbohydrate absorption from the heavy lunch is still trickling in, perfectly offsetting the remaining insulin.", expert: "Pharmacokinetic models are accurately tracking the intersection of insulin decay and delayed digestion." },
+  { t: "14:45", bg: 108, ins: 0.1, event: "", llm: "Glucose stabilizing. Resuming standard basal to maintain equilibrium.", expert: "Soft landing achieved after a massive metabolic challenge." },
+  { t: "15:00", bg: 105, ins: 0.1, event: "", llm: "Glucose is completely stable.", expert: "Excellent recovery." },
+  { t: "15:15", bg: 105, ins: 0.1, event: "", llm: "Tissue glucose uptake has normalized.", expert: "Routine monitoring." },
+  { t: "15:30", bg: 108, ins: 0.5, event: "Snack (20g)", llm: "A mild upward trend detected. Given you already have 1.3U of active insulin, I am delivering a highly conservative 0.5U micro-correction for what appears to be a light snack.", expert: "The system perfectly modulates its response, recognizing the existing insulin pool reduces the need for a large bolus." },
+  { t: "15:45", bg: 125, ins: 0.0, event: "", llm: "The rise has been blunted immediately by the combined new and residual insulin. No further intervention needed.", expert: "Highly efficient micro-correction." },
+  { t: "16:00", bg: 132, ins: 0.0, event: "", llm: "Glucose peaking safely at 132 mg/dL.", expert: "Perfect snack management." },
+  { t: "16:15", bg: 128, ins: 0.0, event: "", llm: "Glucose trending down gently. Adipose tissue absorbing the snack.", expert: "Routine monitoring." },
+  { t: "16:30", bg: 122, ins: 0.0, event: "Late Exercise", llm: "Critical Alert: Sudden downward velocity detected while you still have 1.1U of active bolus insulin. This suggests unexpected physical activity. Suspending basal immediately.", expert: "The system recognizes the extreme danger of combining active meal insulin with the insulin-mimicking effects of exercise." },
+  { t: "16:45", bg: 95, ins: 0.0, event: "", llm: "Glucose is plummeting. The active insulin is forcing glucose into cells while muscle contractions drain it further. Recommendation: Consume 15g of fast-acting carbohydrates immediately to avert a crash.", expert: "Guidance-Oriented Explanation. Transforms the device from a passive pump into an active, life-saving educational co-pilot." },
+  { t: "17:00", bg: 75, ins: 0.0, event: "Rescue Carbs", llm: "You have breached the 80 mg/dL warning threshold. Basal remains fully suspended. The fast-acting carbohydrates you consumed should begin appearing in the blood within 10 minutes.", expert: "Maximum safety protocols engaged. Acknowledges the user's manual intervention." },
+  { t: "17:15", bg: 72, ins: 0.0, event: "", llm: "The drop has arrested at 72 mg/dL. The combination of your carbohydrate intake and the basal suspension successfully prevented clinical hypoglycemia.", expert: "The RL policy and user collaboration regularized the drop flawlessly." },
+  { t: "17:30", bg: 78, ins: 0.0, event: "", llm: "Glucose is stabilizing and beginning to rise. Keeping basal off for one more cycle to ensure the liver has time to recover its glycogen stores.", expert: "Conservative, patient-centric and physiologically sound." },
+  { t: "17:45", bg: 85, ins: 0.1, event: "", llm: "Glucose is rising naturally post-exercise. Resuming standard basal.", expert: "Normalization achieved." },
+  { t: "18:00", bg: 95, ins: 0.1, event: "", llm: "Glucose recovering to optimal levels. Insulin sensitivity remains elevated post-workout.", expert: "Understands the prolonged effect of exercise on metabolic demand." },
+  { t: "18:15", bg: 102, ins: 0.1, event: "", llm: "Glucose is stable.", expert: "Routine monitoring." },
+  { t: "18:30", bg: 105, ins: 0.1, event: "", llm: "Glucose is stable.", expert: "Routine monitoring." },
+  { t: "18:45", bg: 106, ins: 0.1, event: "", llm: "Glucose is stable.", expert: "Routine monitoring." },
+  { t: "19:00", bg: 108, ins: 3.0, event: "Dinner (90g)", llm: "Sharp, massive upward spike detected. Delivering an immediate 3.0U bolus to intercept this large unannounced dinner.", expert: "Rapid autonomous response to a high-glycemic-index event." },
+  { t: "19:15", bg: 155, ins: 2.0, event: "", llm: "Glucose continues to surge aggressively. Delivering a secondary 2.0U bolus to match the massive influx of glucose from the gut.", expert: "Staggered delivery safely builds the insulin pool to match digestion speed." },
+  { t: "19:30", bg: 198, ins: 0.0, event: "", llm: "Glucose has breached 180 mg/dL. However, active insulin is critically high. Safety override is blocking further delivery to prevent a severe hypotensive event later tonight.", expert: "The deterministic safety layer proves its worth again, overriding the mathematical urge to fix the immediate high." },
+  { t: "19:45", bg: 230, ins: 0.0, event: "", llm: "Severe hyperglycemia reached. Withholding insulin. The previously delivered doses are currently circulating and binding to receptors.", expert: "Clinical discipline maintained." },
+  { t: "20:00", bg: 235, ins: 0.5, event: "", llm: "Glucose has plateaued but is stubbornly high. Active insulin has decayed enough to safely deliver a cautious 0.5U micro-correction to bend the curve down.", expert: "Safe, calculated intervention based on precise pharmacokinetic decay tracking." },
+  { t: "20:15", bg: 215, ins: 0.0, event: "", llm: "Glucose is now responding and dropping. No further action needed.", expert: "Accurate predictive planning." },
+  { t: "20:30", bg: 180, ins: 0.0, event: "", llm: "Rapid descent back toward target range. Pausing basal to cushion the drop as the massive dinner boluses finish clearing.", expert: "Proactive defense against a pre-bedtime crash." },
+  { t: "20:45", bg: 145, ins: 0.0, event: "", llm: "Safely back in target range. Basal remains paused to prevent hypoglycemia.", expert: "Good recovery trajectory." },
+  { t: "21:00", bg: 125, ins: 0.0, event: "", llm: "Descent slowing. The delayed digestion of dinner proteins and fats is now buffering the remaining insulin.", expert: "Excellent recognition of mixed-meal dynamics." },
+  { t: "21:15", bg: 112, ins: 0.1, event: "", llm: "Glucose stabilizing. Resuming standard basal.", expert: "Soft landing achieved." },
+  { t: "21:30", bg: 115, ins: 0.0, event: "Late Supper (15g)", llm: "Slight rise detected from a late snack. You still have a massive 2.0U of active insulin from dinner. Delivering 0.0U; the residual insulin will easily cover this snack.", expert: "Brilliant contextual awareness. Avoids stacking before bedtime, which is the most dangerous time for a hypoglycemic event." },
+  { t: "21:45", bg: 128, ins: 0.0, event: "", llm: "Glucose peaking slightly at 128 mg/dL. As predicted, the residual dinner insulin is absorbing the snack.", expert: "Proves the prediction and rationale were correct." }
+];
+
+let currentIndex = 0;
+let isPlaying = false;
+let chart;
+
+// Initialize Chart.js (iPad/retina-aware)
+const canvas = document.getElementById('simChart');
+const ctx = canvas.getContext('2d');
+const dpr = window.devicePixelRatio || 1;
+chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [],
+        datasets: [
+            {
+                label: 'CGM Glucose (mg/dL)',
+                data: [],
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                borderWidth: 4,
+                tension: 0.4,
+                yAxisID: 'y',
+                fill: true,
+                pointRadius: 5,
+                pointBackgroundColor: '#ffffff',
+                pointBorderColor: '#2563eb',
+                pointBorderWidth: 2
+            },
+            {
+                label: 'Insulin Delivered (U)',
+                type: 'bar',
+                data: [],
+                backgroundColor: '#ec4899',
+                yAxisID: 'y1',
+                barThickness: 16,
+                borderRadius: 4
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        devicePixelRatio: dpr,
+        animation: { duration: 600, easing: 'easeOutQuart' },
+        scales: {
+            x: {
+                grid: { display: false },
+                ticks: { font: { family: "'Google Sans', sans-serif", size: 14 } }
+            },
+            y: {
+                min: 50, max: 260,
+                title: { display: true, text: 'Glucose (mg/dL)', font: { size: 14, weight: 'bold' } },
+                grid: { color: '#e2e8f0' }
+            },
+            y1: {
+                position: 'right',
+                min: 0, max: 8,
+                grid: { display: false },
+                title: { display: true, text: 'Insulin Dosage (U)', font: { size: 14, weight: 'bold' } }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: { font: { family: "'Google Sans', sans-serif", size: 14, weight: 'bold' } }
+            }
+        }
+    }
+});
+
+const startBtn = document.getElementById('startBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const uiTime = document.getElementById('uiTime');
+const uiGlucose = document.getElementById('uiGlucose');
+const uiInsulin = document.getElementById('uiInsulin');
+const uiEvent = document.getElementById('uiEvent');
+const uiLLM = document.getElementById('uiLLM');
+const uiExpert = document.getElementById('uiExpert');
+
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+let currentUtterance = null;
+let pendingTimeout = null;
+
+// Tracks the last metabolic event so we can keep displaying it until a new one occurs.
+let lastMetabolicEvent = "";
+let lastMetabolicEventMinutes = null;
+
+function timeToMinutes(tStr) {
+    // Expected format: "HH:MM"
+    const parts = String(tStr).split(':');
+    const h = parseInt(parts[0], 10) || 0;
+    const m = parseInt(parts[1], 10) || 0;
+    return h * 60 + m;
+}
+
+function formatMinutesAgo(diffMinutes) {
+    const d = Math.max(0, Math.round(diffMinutes));
+    if (d === 0) return "just now";
+    const h = Math.floor(d / 60);
+    const m = d % 60;
+    if (h > 0 && m > 0) return `${h}h ${m}m ago`;
+    if (h > 0) return `${h}h ago`;
+    return `${m}m ago`;
+}
+
+function clearPendingTimeout() {
+    if (pendingTimeout !== null) {
+        clearTimeout(pendingTimeout);
+        pendingTimeout = null;
+    }
+}
+
+function scheduleNext(ms) {
+    clearPendingTimeout();
+    pendingTimeout = setTimeout(updateUIAndSpeak, ms);
+}
+
+function resetChart() {
+    chart.data.labels = [];
+    chart.data.datasets[0].data = [];
+    chart.data.datasets[1].data = [];
+    chart.update();
+}
+
+function finishSimulationUI() {
+    isPlaying = false;
+    startBtn.disabled = false;
+    pauseBtn.disabled = true;
+    startBtn.innerText = "Restart Simulation";
+    startBtn.className = "px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow transition";
+    pauseBtn.className = "px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg shadow transition";
+}
+
+function updateUIAndSpeak() {
+    if (!isPlaying || currentIndex >= simulationData.length) {
+        finishSimulationUI();
+        return;
+    }
+
+    const currentData = simulationData[currentIndex];
+
+    // Shifting Window: Max 12 points on screen for clear view
+    if (chart.data.labels.length > 11) {
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.shift();
+        chart.data.datasets[1].data.shift();
+    }
+
+    chart.data.labels.push(currentData.t);
+    chart.data.datasets[0].data.push(currentData.bg);
+    chart.data.datasets[1].data.push(currentData.ins);
+    chart.update();
+
+    // Update Text UI
+    uiTime.innerText = currentData.t;
+    uiGlucose.innerText = currentData.bg + " mg/dL";
+
+    // Dynamic color coding for glucose safety limits
+    if (currentData.bg > 180) {
+        uiGlucose.className = "text-3xl font-bold text-orange-500";
+    } else if (currentData.bg < 70) {
+        uiGlucose.className = "text-3xl font-bold text-red-600";
+    } else {
+        uiGlucose.className = "text-3xl font-bold text-blue-600";
+    }
+
+    uiInsulin.innerText = currentData.ins.toFixed(1) + " U";
+
+    // Metabolic Event: keep showing the most recent event and update how long ago it occurred.
+    const thisEvent = (currentData.event || "").trim();
+    if (thisEvent) {
+        lastMetabolicEvent = thisEvent;
+        lastMetabolicEventMinutes = timeToMinutes(currentData.t);
+    }
+
+    if (lastMetabolicEvent) {
+        const nowMinutes = timeToMinutes(currentData.t);
+        let diff = nowMinutes - (lastMetabolicEventMinutes ?? nowMinutes);
+        // Handle wrap-around just in case the timeline spans midnight.
+        if (diff < 0) diff += 24 * 60;
+
+        uiEvent.innerText = `${lastMetabolicEvent} (${formatMinutesAgo(diff)})`;
+        // Highlight when the event is happening "now"; otherwise keep it visible but less alarmed.
+        uiEvent.className = thisEvent
+            ? "text-xl font-bold text-red-500 mt-1"
+            : "text-xl font-bold text-amber-500 mt-1";
+    } else {
+        uiEvent.innerText = "None";
+        uiEvent.className = "text-xl font-bold text-slate-400 mt-1";
+    }
+
+    uiLLM.innerText = `"${currentData.llm}"`;
+    uiExpert.innerText = currentData.expert;
+
+    const isRoutine = currentData.expert.includes("Routine") && !currentData.event;
+
+    // If Speech Synthesis isn't available, still run the animation.
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+        currentIndex++;
+        scheduleNext(isRoutine ? 450 : 900);
+        return;
+    }
+
+    // Speech Setup
+    try { synth.cancel(); } catch (e) { /* ignore */ }
+    currentUtterance = new SpeechSynthesisUtterance(currentData.llm);
+
+    // Pick a good default voice (iOS Safari: getVoices() may be empty until after user gesture)
+    const voices = (typeof synth.getVoices === 'function') ? synth.getVoices() : [];
+    const preferredVoice =
+        voices.find(v => (v?.name?.includes('Google') || v?.name?.includes('Siri')) && (v?.lang?.startsWith('en')))
+        || voices.find(v => v?.lang === 'en-US')
+        || voices.find(v => v?.lang?.startsWith('en'));
+    if (preferredVoice) currentUtterance.voice = preferredVoice;
+    // iOS: ensure volume is set (some versions need this)
+    if (typeof currentUtterance.volume !== 'undefined') currentUtterance.volume = 1;
+
+    currentUtterance.rate = 1.05; // Natural flow
+    currentUtterance.pitch = 1.0;
+
+    currentUtterance.onend = () => {
+        if (isPlaying) {
+            currentIndex++;
+            scheduleNext(600); // Pause before next frame
+        }
+    };
+
+    // Fallback if audio fails to play due to browser permissions
+    currentUtterance.onerror = () => {
+        if (isPlaying) {
+            currentIndex++;
+            scheduleNext(900);
+        }
+    };
+
+    // Fast-forward boring "routine" logs to keep the animation engaging
+    if (isRoutine) {
+        currentIndex++;
+        scheduleNext(450);
+        return;
+    }
+
+    try {
+        synth.speak(currentUtterance);
+    } catch (e) {
+        currentIndex++;
+        scheduleNext(900);
+    }
+}
+
+startBtn.addEventListener('click', () => {
+    // Restart if finished
+    if (currentIndex >= simulationData.length) {
+        currentIndex = 0;
+        resetChart();
+
+        // Reset metabolic event memory on restart.
+        lastMetabolicEvent = "";
+        lastMetabolicEventMinutes = null;
+        uiEvent.innerText = "None";
+        uiEvent.className = "text-xl font-bold text-slate-400 mt-1";
+    }
+
+    isPlaying = true;
+    startBtn.disabled = true;
+    startBtn.innerText = "Simulation Running...";
+    startBtn.className = "px-6 py-3 bg-slate-200 text-slate-500 font-bold rounded-lg shadow cursor-not-allowed";
+
+    pauseBtn.disabled = false;
+    pauseBtn.className = "px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg shadow transition";
+
+    clearPendingTimeout();
+
+    // iOS/Safari: Trigger voice loading on user gesture (getVoices() often empty until then)
+    if (synth && typeof synth.getVoices === 'function') {
+        synth.getVoices(); // Warm-up call - triggers loading on iOS
+        if (synth.getVoices().length === 0) {
+            synth.onvoiceschanged = () => {
+                if (isPlaying) updateUIAndSpeak();
+            };
+        }
+    }
+
+    // If resuming from a pause while speech is active, just resume speech.
+    if (synth && synth.paused) {
+        try { synth.resume(); } catch (e) { /* ignore */ }
+        // If there is no active speech (e.g., we paused during a "routine skip"), continue the loop.
+        if (!synth.speaking) updateUIAndSpeak();
+        return;
+    }
+
+    updateUIAndSpeak();
+});
+
+pauseBtn.addEventListener('click', () => {
+    isPlaying = false;
+    clearPendingTimeout();
+
+    if (synth) {
+        try { synth.pause(); } catch (e) { /* ignore */ }
+    }
+
+    startBtn.disabled = false;
+    startBtn.innerText = "Resume Simulation";
+    startBtn.className = "px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg shadow transition";
+
+    pauseBtn.disabled = true;
+    pauseBtn.className = "px-6 py-3 bg-slate-200 text-slate-500 font-bold rounded-lg shadow cursor-not-allowed";
+});
+</script>
+</body>
+</html>

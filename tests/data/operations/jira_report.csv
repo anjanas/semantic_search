@@ -1,0 +1,17 @@
+Project,Key,Summary,Type,Status,Priority,Assignee,Reporter,Created,Updated,Sprint,Labels,Story Points
+SEM,SEM-101,Implement user authentication flow,Story,Done,High,Alice Chen,John Smith,2025-02-01,2025-02-15,Sprint 12,"auth,security",5
+SEM,SEM-102,Add password reset functionality,Story,Done,Medium,Bob Wilson,John Smith,2025-02-02,2025-02-14,Sprint 12,"auth",3
+SEM,SEM-103,Setup CI/CD pipeline for staging,Task,Done,High,Carlos Mendez,Alice Chen,2025-02-03,2025-02-18,Sprint 12,"devops,ci",8
+SEM,SEM-104,Database migration for new schema,Bug,In Progress,Critical,Alice Chen,Bob Wilson,2025-02-05,2025-03-02,Sprint 13,"database,backend",5
+SEM,SEM-105,Design notification microservice API,Story,To Do,Medium,David Kim,Alice Chen,2025-02-10,2025-02-10,Sprint 13,"api,design",3
+SEM,SEM-106,Fix memory leak in background jobs,Bug,In Progress,High,Bob Wilson,Carlos Mendez,2025-02-12,2025-03-01,Sprint 13,"backend,performance",5
+SEM,SEM-107,Implement search with filters,Story,In Progress,High,Elena Rodriguez,John Smith,2025-02-14,2025-03-03,Sprint 13,"frontend,search",8
+SEM,SEM-108,Add unit tests for payment module,Task,To Do,Medium,Alice Chen,Bob Wilson,2025-02-15,2025-02-15,Sprint 13,"testing",3
+SEM,SEM-109,Update API documentation,Task,Done,Low,David Kim,Alice Chen,2025-02-18,2025-02-25,Sprint 12,"documentation",2
+SEM,SEM-110,Optimize dashboard load time,Story,To Do,Medium,Elena Rodriguez,John Smith,2025-02-20,2025-02-20,Sprint 14,"frontend,performance",5
+SEM,SEM-111,Integrate with third-party analytics,Story,In Progress,Medium,Carlos Mendez,Alice Chen,2025-02-22,2025-03-02,Sprint 13,"integration,analytics",5
+SEM,SEM-112,Handle rate limiting errors gracefully,Bug,To Do,High,Bob Wilson,David Kim,2025-02-25,2025-02-25,Sprint 14,"api,error-handling",3
+SEM,SEM-113,Refactor notification service,Technical Debt,To Do,Low,David Kim,Bob Wilson,2025-02-28,2025-02-28,Sprint 14,"refactor,backend",5
+SEM,SEM-114,Add dark mode support,Story,To Do,Low,Elena Rodriguez,John Smith,2025-03-01,2025-03-01,Sprint 14,"frontend,ux",3
+SEM,SEM-115,Security audit for auth endpoints,Task,In Progress,Critical,Alice Chen,Alice Chen,2025-03-02,2025-03-04,Sprint 13,"security,audit",8
+SEM,SEM-116,Fix connection pool exhaustion in payment service,Bug,To Do,Critical,Bob Wilson,Alice Chen,2025-03-05,2025-03-05,Sprint 13,"database,backend,performance",5

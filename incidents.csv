@@ -1,0 +1,11 @@
+id,description,date,organization,team,application,severity,outage_duration,Tier
+INC-2026-001,"Global Checkout Database deadlock during Lightning Deal event",2026-02-14,MerchX Global Tech,Data-Platform,Checkout-Service,SEV1,45,1
+INC-2026-002,"CDN Cache Poisoning affecting product image rendering in EMEA",2026-02-15,MechX Marketplace,Edge-Infra,Product-Catalog,SEV2,120,2
+INC-2026-003,"OOM (Out of Memory) crash on Search-API pod due to unoptimized regex",2026-02-16,MerchX Global Tech,Search-Core,Search-API,SEV2,15,1
+INC-2026-004,"Container crash loop in Recommendation engine after v2.4.1 rollout",2026-02-17,MechX Marketplace,Personalization,Rec-Service,SEV3,60,3
+INC-2026-005,"Network latency spike in US-East-1 affecting inter-service gRPC calls",2026-02-18,MerchX Global Tech,Networking,Internal-Mesh,SEV1,30,1
+INC-2026-006,"Database connection pool exhaustion on Loyalty Points service",2026-02-19,MechX Marketplace,Payments,Rewards-Service,SEV3,85,2
+INC-2026-007,"CDN SSL Certificate expiration for Static-Assets-Subdomain",2026-02-20,MerchX Global Tech,Edge-Infra,Frontend-Assets,SEV2,40,2
+INC-2026-008,"OOM Killer invoked on Inventory-Sync worker during bulk update",2026-02-21,MechX Marketplace,Supply-Chain,Inventory-Worker,SEV2,25,1
+INC-2026-009,"Container sidecar failure preventing log aggregation in Order-History",2026-02-22,MerchX Global Tech,Observability,Order-History,SEV4,180,3
+INC-2026-010,"DNS resolution failure for external Payment-Gateway-API",2026-02-23,MechX Marketplace,Payments,Gateway-Bridge,SEV1,55,1

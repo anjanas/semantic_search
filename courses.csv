@@ -1,0 +1,2513 @@
+author,title,description,duration,difficulty
+Nina Petrov,C++ for Game Development,"C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+Game loops, delta time, and frame-independent movement. The fundamentals of real-time simulation.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Entity-Component-System architecture. Design scalable game logic.
+
+Integration with graphics APIs. Understand the pipeline from code to pixels.
+
+C++ powers most AAA games. Learn the language and patterns used in game engines.
+
+Memory management: stack vs heap, smart pointers, RAII. Control resources precisely.
+
+Templates and metaprogramming. Write generic, zero-cost abstractions.
+
+",12 weeks,Advanced
+David Kim,Machine Learning with Scikit-Learn,"Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+Machine learning is transforming industries. This course gives you hands-on experience with the most widely used ML library: scikit-learn.
+
+We cover the full ML pipeline: data preparation, model selection, training, evaluation, and deployment. Every concept is demonstrated with real datasets.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Supervised learning: linear and logistic regression, decision trees, random forests, gradient boosting (XGBoost, LightGBM), and support vector machines.
+
+Unsupervised learning: k-means clustering, hierarchical clustering, DBSCAN, and dimensionality reduction with PCA and t-SNE.
+
+Feature engineering: handling missing values, encoding categorical variables, scaling, and creating new features. Data quality determines model quality.
+
+Model evaluation: accuracy, precision, recall, F1, ROC curves, cross-validation, and hyperparameter tuning with GridSearchCV.
+
+We discuss bias, fairness, and interpretability. Responsible ML is not optional.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+The final project: build an end-to-end ML system that predicts customer churn, from raw data to deployed API.
+
+",8 weeks,Intermediate
+Thomas Mueller,Go: Building Cloud Services,"Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+Goroutines and channels. Concurrency made simple.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Database access with database/sql and GORM. Persist your data.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Goroutines and channels. Concurrency made simple.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+HTTP servers, middleware, and routing. Build REST and gRPC APIs.
+
+Database access with database/sql and GORM. Persist your data.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Testing, profiling, and deployment. Production-ready Go services.
+
+Go excels at building concurrent, networked services. This course teaches Go for backend development.
+
+Syntax, types, and idiomatic Go. Learn the language the Go way.
+
+",6 weeks,Advanced
+Lisa Park,Introduction to Git & GitHub,"Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Resolving merge conflicts. Handle them like a pro.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Resolving merge conflicts. Handle them like a pro.
+
+Git is the standard for version control. Learn to track changes, collaborate, and manage code professionally.
+
+Commits, branches, merges, and rebases. Understand the Git workflow.
+
+GitHub: pull requests, code review, issues, and Actions. Collaborate effectively.
+
+Resolving merge conflicts. Handle them like a pro.
+
+",2 weeks,Beginner
+Rachel Green,SwiftUI for iOS Development,"Build beautiful iOS apps with SwiftUI.
+
+Certificate of completion included.
+
+Community support via Discord.
+
+Certificate of completion included.
+
+Weekly live Q&A sessions available.
+
+Certificate of completion included.
+
+Taught by industry professionals with real-world experience.",8 weeks,Intermediate
+Elena Rodriguez,AWS Solutions Architect,"AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+We start with the fundamentals: EC2, S3, VPC, and IAM. Understand regions, availability zones, and how to design for high availability.
+
+Compute services: EC2 instance types, Auto Scaling Groups, Lambda, ECS, and EKS. Choose the right compute model for each workload.
+
+Storage: S3 storage classes, EBS volumes, EFS, and Glacier. Learn lifecycle policies, versioning, and cross-region replication.
+
+Databases: RDS, DynamoDB, ElastiCache, and Aurora. Compare relational vs. NoSQL and when to use each.
+
+Networking: VPC design, subnets, security groups, NACLs, Route 53, CloudFront, and API Gateway. Build secure, performant architectures.
+
+Security: IAM policies, roles, KMS, Secrets Manager, and security best practices. Defense in depth.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Monitoring: CloudWatch, X-Ray, and CloudTrail. Observability from metrics to distributed tracing.
+
+Each module includes hands-on labs. By the end, you'll have designed and deployed a multi-tier web application on AWS.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+AWS dominates cloud computing. This course prepares you for the AWS Solutions Architect Associate certification while teaching practical architecture skills.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+",8 weeks,Intermediate
+Omar Hassan,GraphQL APIs with Node.js,"GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+Caching, batching, and performance. Make your API fast at scale.
+
+GraphQL provides a flexible, efficient alternative to REST. Build APIs that clients love.
+
+Schema design: types, queries, mutations, and subscriptions. Model your domain in GraphQL.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Resolvers: fetch data from databases, REST APIs, or microservices. Compose data from multiple sources.
+
+Apollo Server with Node.js and Express. Set up a production-ready GraphQL server.
+
+Authentication and authorization. Secure your API with JWT and role-based access.
+
+",5 weeks,Intermediate
+Priya Sharma,Docker & Kubernetes,"Containerize applications and orchestrate them at scale.
+
+Suitable for self-paced learning.
+
+Community support via Discord.
+
+Hands-on projects reinforce every concept.
+
+Weekly live Q&A sessions available.
+
+Taught by industry professionals with real-world experience.
+
+Taught by industry professionals with real-world experience.
+
+Weekly live Q&A sessions available.
+
+Lifetime access to course materials.
+
+Certificate of completion included.",4 weeks,Intermediate
+Sarah Chen,Python for Data Science,"Python has become the lingua franca of data science. This comprehensive course takes you from zero to proficient in data manipulation, visualization, and analysis.
+
+We begin with Python fundamentals: variables, data types, control flow, and functions. You'll learn to write clean, readable code that follows PEP 8 standards.
+
+The second module covers NumPy, the foundation of numerical computing in Python. Master array operations, broadcasting, and vectorization for high-performance computations.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Pandas is where the magic happens. You'll learn to load, clean, transform, and analyze tabular data. We cover merging, grouping, pivoting, and time series operations.
+
+Visualization with matplotlib and seaborn brings your data to life. Create publication-quality plots, histograms, scatter plots, and heatmaps.
+
+The final project involves analyzing a real-world dataset: cleaning messy data, performing exploratory analysis, and presenting insights through visualizations.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Python has become the lingua franca of data science. This comprehensive course takes you from zero to proficient in data manipulation, visualization, and analysis.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+We begin with Python fundamentals: variables, data types, control flow, and functions. You'll learn to write clean, readable code that follows PEP 8 standards.
+
+The second module covers NumPy, the foundation of numerical computing in Python. Master array operations, broadcasting, and vectorization for high-performance computations.
+
+Pandas is where the magic happens. You'll learn to load, clean, transform, and analyze tabular data. We cover merging, grouping, pivoting, and time series operations.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Visualization with matplotlib and seaborn brings your data to life. Create publication-quality plots, histograms, scatter plots, and heatmaps.
+
+The final project involves analyzing a real-world dataset: cleaning messy data, performing exploratory analysis, and presenting insights through visualizations.
+
+Python has become the lingua franca of data science. This comprehensive course takes you from zero to proficient in data manipulation, visualization, and analysis.
+
+We begin with Python fundamentals: variables, data types, control flow, and functions. You'll learn to write clean, readable code that follows PEP 8 standards.
+
+The second module covers NumPy, the foundation of numerical computing in Python. Master array operations, broadcasting, and vectorization for high-performance computations.
+
+Pandas is where the magic happens. You'll learn to load, clean, transform, and analyze tabular data. We cover merging, grouping, pivoting, and time series operations.
+
+Visualization with matplotlib and seaborn brings your data to life. Create publication-quality plots, histograms, scatter plots, and heatmaps.
+
+The final project involves analyzing a real-world dataset: cleaning messy data, performing exploratory analysis, and presenting insights through visualizations.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Python has become the lingua franca of data science. This comprehensive course takes you from zero to proficient in data manipulation, visualization, and analysis.
+
+We begin with Python fundamentals: variables, data types, control flow, and functions. You'll learn to write clean, readable code that follows PEP 8 standards.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+The second module covers NumPy, the foundation of numerical computing in Python. Master array operations, broadcasting, and vectorization for high-performance computations.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Pandas is where the magic happens. You'll learn to load, clean, transform, and analyze tabular data. We cover merging, grouping, pivoting, and time series operations.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Visualization with matplotlib and seaborn brings your data to life. Create publication-quality plots, histograms, scatter plots, and heatmaps.
+
+The final project involves analyzing a real-world dataset: cleaning messy data, performing exploratory analysis, and presenting insights through visualizations.
+
+",8 weeks,Intermediate
+Carlos Mendez,FastAPI: Modern Python Web APIs,"Build high-performance APIs with FastAPI.
+
+Lifetime access to course materials.
+
+Certificate of completion included.
+
+Certificate of completion included.
+
+Hands-on projects reinforce every concept.
+
+Community support via Discord.
+
+Certificate of completion included.
+
+Hands-on projects reinforce every concept.",4 weeks,Intermediate
+Alex Turner,JavaScript: From Zero to Hero,"JavaScript runs the web. Master the language that powers millions of websites.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Variables, functions, arrays, and objects. The building blocks of JS.
+
+Asynchronous JavaScript: callbacks, promises, async/await. Handle I/O effectively.
+
+DOM manipulation and events. Make web pages interactive.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+ES6+ features: arrow functions, destructuring, spread, modules. Modern JavaScript.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+JavaScript runs the web. Master the language that powers millions of websites.
+
+Variables, functions, arrays, and objects. The building blocks of JS.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Asynchronous JavaScript: callbacks, promises, async/await. Handle I/O effectively.
+
+DOM manipulation and events. Make web pages interactive.
+
+ES6+ features: arrow functions, destructuring, spread, modules. Modern JavaScript.
+
+JavaScript runs the web. Master the language that powers millions of websites.
+
+Variables, functions, arrays, and objects. The building blocks of JS.
+
+Asynchronous JavaScript: callbacks, promises, async/await. Handle I/O effectively.
+
+DOM manipulation and events. Make web pages interactive.
+
+ES6+ features: arrow functions, destructuring, spread, modules. Modern JavaScript.
+
+JavaScript runs the web. Master the language that powers millions of websites.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Variables, functions, arrays, and objects. The building blocks of JS.
+
+Asynchronous JavaScript: callbacks, promises, async/await. Handle I/O effectively.
+
+DOM manipulation and events. Make web pages interactive.
+
+ES6+ features: arrow functions, destructuring, spread, modules. Modern JavaScript.
+
+JavaScript runs the web. Master the language that powers millions of websites.
+
+Variables, functions, arrays, and objects. The building blocks of JS.
+
+Asynchronous JavaScript: callbacks, promises, async/await. Handle I/O effectively.
+
+DOM manipulation and events. Make web pages interactive.
+
+ES6+ features: arrow functions, destructuring, spread, modules. Modern JavaScript.
+
+JavaScript runs the web. Master the language that powers millions of websites.
+
+Variables, functions, arrays, and objects. The building blocks of JS.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Asynchronous JavaScript: callbacks, promises, async/await. Handle I/O effectively.
+
+DOM manipulation and events. Make web pages interactive.
+
+",4 weeks,Beginner
+James Wilson,SQL for Data Analysts,"Write efficient queries and analyze data with SQL.
+
+Community support via Discord.
+
+Lifetime access to course materials.
+
+Certificate of completion included.
+
+Suitable for self-paced learning.
+
+Certificate of completion included.",3 weeks,Intermediate
+Anna Kowalski,Rust Systems Programming,"Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+Error handling with Result and Option. No null, no exceptions—explicit error propagation.
+
+Concurrency: threads, channels, and async/await. Fearless concurrency in practice.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Build a CLI tool, a web server, or a game. Apply Rust to real projects.
+
+Rust offers memory safety without garbage collection. This course teaches Rust from first principles to building real systems.
+
+Ownership, borrowing, and lifetimes: Rust's core innovation. Understand why Rust prevents entire classes of bugs.
+
+Structs, enums, pattern matching, and traits. Build expressive, type-safe abstractions.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+",6 weeks,Advanced
+Marcus Johnson,React & TypeScript Mastery,"React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+Routing with React Router v6, form handling with React Hook Form, and data fetching with TanStack Query (React Query) round out the core curriculum.
+
+Testing with Vitest and React Testing Library ensures your components work correctly. We cover unit tests, integration tests, and mocking.
+
+Performance optimization: memoization, lazy loading, code splitting, and virtualization for large lists. Build apps that feel instant.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+The capstone project is a full-stack application: a task management tool with authentication, real-time updates, and offline support.
+
+React has revolutionized frontend development. This course teaches you to build scalable, maintainable applications using React 18's latest features.
+
+TypeScript adds static typing to JavaScript, catching errors before runtime. We'll integrate TypeScript throughout the course for type-safe React development.
+
+Learn component architecture: functional components, hooks, and custom hooks. Understand useState, useEffect, useContext, and useReducer in depth.
+
+State management evolves from local state to Context API to Redux Toolkit. We'll discuss when to use each approach and how to structure your application.
+
+",6 weeks,Intermediate
+Sofia Andersson,Terraform for Infrastructure as Code,"Manage cloud infrastructure with Terraform.
+
+Suitable for self-paced learning.
+
+Community support via Discord.
+
+Suitable for self-paced learning.
+
+Lifetime access to course materials.",4 weeks,Intermediate
+Yuki Tanaka,Cybersecurity Fundamentals,"Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Secure development practices. Shift left on security.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+
+
+We've designed the curriculum based on feedback from thousands of students and hiring managers. The skills you learn are directly applicable to real-world development roles.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+
+
+Throughout the course, you'll work on hands-on exercises that reinforce each concept. Our project-based approach ensures you can apply what you learn immediately.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+
+
+Each module builds on the previous one. We recommend completing them in order, but the course structure allows some flexibility for those with prior experience.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+
+
+All code examples are available in a companion GitHub repository. You can clone, run, and modify them as you follow along. The repository is updated with each course revision.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+
+
+Prerequisites are kept minimal—we'll cover everything you need. If you have basic computer literacy and curiosity, you're ready to start.
+
+Encryption: symmetric, asymmetric, TLS. Protect data in transit and at rest.
+
+OWASP Top 10: SQL injection, XSS, CSRF, and more. Avoid common vulnerabilities.
+
+Secure development practices. Shift left on security.
+
+Security is everyone's responsibility. Learn to build and deploy secure applications.
+
+Threat modeling: identify risks before they become incidents.
+
+Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
+
+",4 weeks,Beginner

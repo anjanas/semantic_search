@@ -1,0 +1,25 @@
+# Core
+pandas>=2.0.0
+python-dotenv>=1.0.0
+requests>=2.28.0
+tqdm>=4.65.0
+
+# Golden dataset generation (golden_dataset_gen.py)
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+ragas>=0.2.0
+openai>=1.0.0
+
+# Vector Search 2.0 Travel Agent (vectorsearch2_travel_agent.ipynb)
+google-cloud-vectorsearch>=0.1.0
+google-adk>=0.1.0
+
+# PDF report generation (tests/scripts/generate_incident_report_pdf.py)
+reportlab>=4.0.0
+
+# PDF reading (src/root_cause_data.py)
+pypdf>=3.0.0
+
+# ChromaDB vector database (src/chromadb_setup.py)
+chromadb>=0.4.0
+sentence-transformers>=2.2.0

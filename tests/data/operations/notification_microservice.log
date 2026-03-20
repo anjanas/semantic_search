@@ -1,0 +1,44 @@
+2025-03-04T09:15:23.124Z INFO  [notification-service] Service started on port 8080
+2025-03-04T09:15:23.456Z INFO  [notification-service] Connected to Redis at redis://localhost:6379
+2025-03-04T09:15:23.789Z INFO  [notification-service] Email provider (SendGrid) initialized
+2025-03-04T09:15:24.012Z INFO  [notification-service] SMS provider (Twilio) initialized
+2025-03-04T09:15:24.234Z INFO  [notification-service] Push notification service (FCM) initialized
+2025-03-04T09:16:01.234Z INFO  [notification-service] POST /api/v1/notify 200 45ms request_id=req-7f3a2b1c
+2025-03-04T09:16:01.235Z INFO  [notification-service] Notification sent channel=email recipient=user@example.com template=welcome_notification
+2025-03-04T09:16:02.567Z INFO  [notification-service] POST /api/v1/notify 200 123ms request_id=req-8a4b3c2d
+2025-03-04T09:16:02.568Z INFO  [notification-service] Notification sent channel=sms recipient=+15551234567 template=otp_verification
+2025-03-04T09:16:03.890Z INFO  [notification-service] POST /api/v1/notify 200 89ms request_id=req-9b5c4d3e
+2025-03-04T09:16:03.891Z INFO  [notification-service] Notification sent channel=push device_token=abc123xyz template=order_shipped
+2025-03-04T09:16:15.234Z WARN  [notification-service] Rate limit approaching for user_id=user_789 channel=email current=95 limit=100
+2025-03-04T09:16:22.456Z ERROR [notification-service] Failed to send email recipient=invalid@bounce-domain.com error="550 Mailbox not found" request_id=req-2c3d4e5f
+2025-03-04T09:16:22.457Z INFO  [notification-service] Retry scheduled for notification_id=notif_abc123 retry_count=1 max_retries=3
+2025-03-04T09:16:30.789Z INFO  [notification-service] POST /api/v1/notify 200 67ms request_id=req-3d4e5f6a
+2025-03-04T09:16:30.790Z INFO  [notification-service] Batch notification sent channel=email recipients=12 template=weekly_digest
+2025-03-04T09:16:45.012Z INFO  [notification-service] POST /api/v1/notify 429 2ms request_id=req-4e5f6a7b
+2025-03-04T09:16:45.013Z WARN  [notification-service] Rate limit exceeded user_id=user_456 channel=sms
+2025-03-04T09:16:52.234Z INFO  [notification-service] Retry successful notification_id=notif_abc123 attempt=2
+2025-03-04T09:17:01.567Z INFO  [notification-service] POST /api/v1/notify 200 234ms request_id=req-5f6a7b8c
+2025-03-04T09:17:01.568Z INFO  [notification-service] Notification sent channel=email recipient=admin@company.com template=alert_high_cpu
+2025-03-04T09:17:15.890Z ERROR [notification-service] SMS delivery failed recipient=+15559876543 error="21608 Unverified number" request_id=req-6a7b8c9d
+2025-03-04T09:17:15.891Z INFO  [notification-service] Notification moved to dead letter queue notification_id=notif_def456
+2025-03-04T09:17:30.123Z INFO  [notification-service] Health check passed /health 200 1ms
+2025-03-04T09:17:45.456Z INFO  [notification-service] POST /api/v1/notify 200 156ms request_id=req-7b8c9d0e
+2025-03-04T09:17:45.457Z INFO  [notification-service] Notification sent channel=push device_token=xyz789abc template=payment_received
+2025-03-04T09:18:00.789Z INFO  [notification-service] Metrics: emails_sent=156 sms_sent=89 push_sent=234 failures=3
+2025-03-04T09:18:12.012Z WARN  [notification-service] SendGrid API latency elevated p99=1200ms threshold=500ms
+2025-03-04T09:18:25.234Z INFO  [notification-service] POST /api/v1/notify 200 78ms request_id=req-8c9d0e1f
+2025-03-04T09:18:25.235Z INFO  [notification-service] Notification sent channel=email recipient=customer@example.com template=password_reset
+2025-03-04T09:18:40.567Z ERROR [notification-service] FCM connection timeout after 5000ms
+2025-03-04T09:18:40.568Z INFO  [notification-service] Reconnecting to FCM...
+2025-03-04T09:18:42.890Z INFO  [notification-service] FCM connection restored
+2025-03-04T09:18:55.123Z INFO  [notification-service] POST /api/v1/notify 200 92ms request_id=req-9d0e1f2a
+2025-03-04T09:18:55.124Z INFO  [notification-service] Notification sent channel=push device_token=token_xyz123 template=friend_request
+2025-03-04T09:19:10.456Z INFO  [notification-service] POST /api/v1/notify 400 5ms request_id=req-0e1f2a3b
+2025-03-04T09:19:10.457Z WARN  [notification-service] Invalid request payload missing required field: recipient
+2025-03-04T09:19:25.789Z INFO  [notification-service] POST /api/v1/notify 200 112ms request_id=req-1f2a3b4c
+2025-03-04T09:19:25.790Z INFO  [notification-service] Notification sent channel=email recipient=team@startup.io template=invite_collaborator
+2025-03-04T09:19:40.012Z INFO  [notification-service] Processing dead letter queue size=1
+2025-03-04T09:19:40.234Z INFO  [notification-service] DLQ processing complete processed=1 failed=1
+2025-03-04T09:20:00.000Z INFO  [notification-service] Graceful shutdown initiated
+2025-03-04T09:20:00.123Z INFO  [notification-service] Draining in-flight requests count=2
+2025-03-04T09:20:01.456Z INFO  [notification-service] Service stopped
