@@ -23,3 +23,9 @@ pypdf>=3.0.0
 # ChromaDB vector database (src/chromadb_setup.py)
 chromadb>=0.4.0
 sentence-transformers>=2.2.0
+
+# Arize Phoenix LLM tracing for OpenAI (src/llm_filter.py) — enable with PHOENIX_INSTRUMENT_LLM=1
+# Note: google-adk above may pin older opentelemetry-* versions; if pip conflicts, use a separate
+# venv for Phoenix tracing or align OTEL versions per Phoenix docs.
+arize-phoenix-otel>=0.14.0
+openinference-instrumentation-openai>=0.1.12
