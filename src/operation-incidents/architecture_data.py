@@ -8,8 +8,9 @@ import re
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
-root = Path(__file__).resolve().parent.parent
-ARCH_DIR = root / "docs" / "architecture"
+# This file lives at src/operation-incidents/
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+ARCH_DIR = PROJECT_ROOT / "docs" / "architecture"
 
 
 def load_architecture_docs(docs_dir: Optional[Path] = None) -> List[Dict[str, Any]]:

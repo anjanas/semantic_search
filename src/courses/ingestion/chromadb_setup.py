@@ -15,8 +15,13 @@ from chromadb.utils import embedding_functions
 
 
 def get_project_root() -> Path:
-    """Get project root (parent of src/)."""
-    return Path(__file__).resolve().parent.parent
+    """Project root (parent of src/). This file lives at src/courses/ingestion/."""
+    return Path(__file__).resolve().parents[3]
+
+
+def get_chromadb_persist_dir() -> Path:
+    """Default persistent ChromaDB directory."""
+    return get_project_root() / "db" / "chromadb"
 
 
 def load_courses_for_chromadb(courses_path: Path) -> List[dict]:
@@ -51,14 +56,14 @@ def create_chromadb(
     Create a ChromaDB instance, add courses collection, and populate with data.
     
     Args:
-        persist_directory: Where to store the database. Default: data/chromadb
+        persist_directory: Where to store the database. Default: db/chromadb
         collection_name: Name of the collection
         courses_csv_path: Path to courses.csv. Default: courses.csv in project root
         embedding_model: "openai" or "sentence-transformers". If None, uses OpenAI when
             OPENAI_API_KEY is set, else sentence-transformers.
     """
     root = get_project_root()
-    persist_dir = Path(persist_directory or root / "data" / "chromadb")
+    persist_dir = Path(persist_directory or get_chromadb_persist_dir())
     persist_dir.mkdir(parents=True, exist_ok=True)
     
     courses_path = Path(courses_csv_path or root / "courses.csv")
@@ -177,6 +182,19 @@ def apply_rrf(
     }
 
 
+def _where_clause_constrains_author(where: Optional[Dict[str, Any]]) -> bool:
+    """True if Chroma where clause filters on author (possibly under $and/$or)."""
+    if not where or not isinstance(where, dict):
+        return False
+    if "author" in where:
+        return True
+    for key in ("$and", "$or"):
+        if key in where and isinstance(where[key], list):
+            if any(_where_clause_constrains_author(w) for w in where[key] if isinstance(w, dict)):
+                return True
+    return False
+
+
 def _filter_by_distance(
     ids: List[str],
     documents: List[str],
@@ -213,7 +231,11 @@ def query_courses(
     rerank: bool = False,
     rerank_threshold: float = 0.2,
     llm_filter: bool = False,
-    max_distance: Optional[float] = 0.7,  # None to disable
+    max_distance: Optional[float] = 0.8,  # None to disable
+    llm_intent: bool = False,
+    intent_fallback: bool = True,
+    intent_report: Optional[Dict[str, Any]] = None,
+    persona_query_suffix: Optional[str] = None,
 ):
     """
     Query the courses collection(s) by semantic similarity.
@@ -221,44 +243,107 @@ def query_courses(
     When rerank=True, applies cross-encoder re-ranking and filters by score threshold.
     When llm_filter=True, uses an LLM to label results as relevant/irrelevant and filters.
     When max_distance is set, drops results with distance > max_distance.
+    When llm_intent=True, uses an LLM to classify the query and applies Chroma metadata
+    `where` filters (author, difficulty) plus optional duration post-filtering.
+    When persona_query_suffix is set, it is appended to the embedding query (after any
+    LLM semantic_query) to steer retrieval toward a learner persona.
     """
-    # Fetch more candidates when filtering (4x to allow filtering)
-    fetch_n = n_results * 4 if (rerank or llm_filter or max_distance is not None) else n_results
+    from src.courses.retrieval.query_intent import (
+        classify_course_query,
+        filter_results_by_duration,
+    )
 
-    if collections and len(collections) >= 2:
-        result_lists = []
-        for coll in collections:
-            coll_obj = client.get_collection(name=coll)
-            res = coll_obj.query(
-                query_texts=[query_text],
-                n_results=fetch_n,
-                include=["documents", "metadatas", "distances"],
+    original_query = query_text
+    intent = None
+    where_clause: Optional[Dict[str, Any]] = None
+    duration_max: Optional[int] = None
+    duration_min: Optional[int] = None
+
+    if llm_intent:
+        intent = classify_course_query(query_text, get_project_root())
+        query_text = intent.semantic_query
+        where_clause = intent.where
+        duration_max = intent.max_duration_weeks
+        duration_min = intent.min_duration_weeks
+        if intent_report is not None:
+            intent_report.update(
+                {
+                    "intent_types": intent.intent_types,
+                    "semantic_query": intent.semantic_query,
+                    "where": intent.where,
+                    "author": intent.author,
+                    "difficulty": intent.difficulty,
+                    "max_duration_weeks": intent.max_duration_weeks,
+                    "min_duration_weeks": intent.min_duration_weeks,
+                    "raw": intent.raw,
+                }
             )
-            result_lists.append(res)
-        results = apply_rrf(result_lists, k=rrf_k, n_results=fetch_n)
-    else:
-        coll = collection_name if not collections else collections[0]
-        collection = client.get_collection(name=coll)
-        results = collection.query(
+
+    if persona_query_suffix and str(persona_query_suffix).strip():
+        query_text = f"{query_text} {persona_query_suffix.strip()}".strip()
+        if intent_report is not None:
+            intent_report["persona_query_suffix"] = persona_query_suffix.strip()
+
+    # Fetch more candidates when filtering (4x to allow filtering)
+    has_persona = bool(persona_query_suffix and str(persona_query_suffix).strip())
+    fetch_n = n_results * 4 if (
+        rerank or llm_filter or max_distance is not None or llm_intent or has_persona
+    ) else n_results
+
+    def _run_query(where: Optional[dict]) -> Dict[str, Any]:
+        kwargs = dict(
             query_texts=[query_text],
             n_results=fetch_n,
             include=["documents", "metadatas", "distances"],
         )
+        if where:
+            kwargs["where"] = where
 
-    if max_distance is not None:
+        if collections and len(collections) >= 2:
+            result_lists = []
+            for coll in collections:
+                coll_obj = client.get_collection(name=coll)
+                result_lists.append(coll_obj.query(**kwargs))
+            return apply_rrf(result_lists, k=rrf_k, n_results=fetch_n)
+        coll = collection_name if not collections else collections[0]
+        collection = client.get_collection(name=coll)
+        return collection.query(**kwargs)
+
+    results = _run_query(where_clause)
+
+    if (
+        intent_fallback
+        and where_clause
+        and results.get("ids")
+        and len(results["ids"][0]) == 0
+    ):
+        results = _run_query(None)
+
+    if intent is not None and (duration_max is not None or duration_min is not None):
+        results = filter_results_by_duration(results, duration_max, duration_min)
+
+    # Author (or author+difficulty) metadata filters already narrow to a few rows; the LLM
+    # often sets a generic semantic_query ("programming course") whose embedding distance to
+    # those documents can exceed the default threshold — dropping all hits. Skip distance
+    # filtering when the where clause includes author.
+    effective_max_distance = max_distance
+    if llm_intent and where_clause is not None and _where_clause_constrains_author(where_clause):
+        effective_max_distance = None
+
+    if effective_max_distance is not None:
         results = _filter_by_distance(
             ids=results["ids"][0],
             documents=results["documents"][0],
             metadatas=results["metadatas"][0],
             distances=results["distances"][0],
-            max_distance=max_distance,
+            max_distance=effective_max_distance,
             top_k=n_results,
         )
 
     if rerank:
         from src.rerank import rerank_with_cross_encoder
         results = rerank_with_cross_encoder(
-            query=query_text,
+            query=original_query,
             ids=results["ids"][0],
             documents=results["documents"][0],
             metadatas=results["metadatas"][0],
@@ -270,13 +355,23 @@ def query_courses(
     if llm_filter:
         from src.llm_filter import filter_by_llm
         results = filter_by_llm(
-            query=query_text,
+            query=original_query,
             ids=results["ids"][0],
             documents=results["documents"][0],
             metadatas=results["metadatas"][0],
             distances=results["distances"][0],
             top_k=n_results,
         )
+
+    # Cap to n_results (Chroma may return fetch_n = 4x when distance filter was skipped)
+    if results.get("ids") and results["ids"][0] and len(results["ids"][0]) > n_results:
+        n = n_results
+        results["ids"] = [results["ids"][0][:n]]
+        results["documents"] = [results["documents"][0][:n]]
+        results["metadatas"] = [results["metadatas"][0][:n]]
+        results["distances"] = [results["distances"][0][:n]]
+        if results.get("rerank_scores") and results["rerank_scores"][0]:
+            results["rerank_scores"] = [results["rerank_scores"][0][:n]]
 
     return results
 

@@ -139,12 +139,13 @@ def main():
         
         rows.append({
             "query": query,
+            "persona": "",
             "answer": answer,
         })
     
     # Write to CSV
     with open("courses_golden_dataset.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["query", "answer"])
+        writer = csv.DictWriter(f, fieldnames=["query", "persona", "answer"])
         writer.writeheader()
         writer.writerows(rows)
     

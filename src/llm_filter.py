@@ -8,6 +8,8 @@ import json
 import re
 from typing import Any, Dict, List, Optional
 
+from src.phoenix_llm_instrumentation import ensure_openai_traced_for_phoenix
+
 try:
     from openai import OpenAI
 except ImportError:
@@ -76,6 +78,7 @@ Respond with ONLY a JSON array of true/false in the same order as the documents.
 """
 
     try:
+        ensure_openai_traced_for_phoenix()
         response = client.chat.completions.create(
             model=model,
             messages=[{"role": "user", "content": prompt}],

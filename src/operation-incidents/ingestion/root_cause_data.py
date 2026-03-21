@@ -8,8 +8,9 @@ import re
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
-root = Path(__file__).resolve().parent.parent
-OPS_DIR = root / "tests" / "data" / "operations"
+# This file lives at src/operation-incidents/ingestion/
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+OPS_DIR = PROJECT_ROOT / "tests" / "data" / "operations"
 
 
 def _extract_pdf_text(pdf_path: Path) -> str:
@@ -132,7 +133,7 @@ def load_slack_messages(csv_path: Optional[Path] = None) -> List[Dict[str, Any]]
 
 def load_architecture_docs(docs_dir: Optional[Path] = None) -> List[Dict[str, Any]]:
     """Load architecture docs from docs/architecture/ (chunked by ## headers)."""
-    path = docs_dir or root / "docs" / "architecture"
+    path = docs_dir or PROJECT_ROOT / "docs" / "architecture"
     if not path.exists():
         return []
     docs = []
