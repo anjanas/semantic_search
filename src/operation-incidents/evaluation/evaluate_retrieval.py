@@ -10,14 +10,15 @@ import sys
 from pathlib import Path
 from typing import Optional, Tuple
 
-root = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(root))
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from dotenv import load_dotenv
-load_dotenv(root / ".env")
+load_dotenv(PROJECT_ROOT / ".env")
 
 import chromadb
-from src.chromadb_setup import query_courses
+from src.courses.ingestion.chromadb_setup import get_chromadb_persist_dir, query_courses
+from src.courses.retrieval.personas import persona_embedding_suffix
 
 
 def parse_expected_titles(answer: str) -> set[str]:
@@ -57,19 +58,21 @@ def evaluate(
     use_llm_filter: bool = False,
 ) -> dict:
     """Evaluate retrieval against golden dataset."""
-    golden_path = golden_dataset_path or root / "tests" / "data" / "courses_golden_dataset.csv"
+    golden_path = golden_dataset_path or PROJECT_ROOT / "tests" / "data" / "courses_golden_dataset.csv"
     if not golden_path.exists():
         raise FileNotFoundError(f"Golden dataset not found: {golden_path}")
 
-    client = chromadb.PersistentClient(path=str(root / "data" / "chromadb"))
+    client = chromadb.PersistentClient(path=str(get_chromadb_persist_dir()))
 
-    # Load golden dataset
+    # Load golden dataset (optional ``persona`` column steers embedding query per row)
     queries = []
     with open(golden_path, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
+            persona = (row.get("persona") or "").strip()
             queries.append({
                 "query": row["query"],
+                "persona": persona,
                 "expected_titles": parse_expected_titles(row["answer"]),
             })
 
@@ -79,6 +82,9 @@ def evaluate(
     for item in queries:
         query = item["query"]
         expected = item["expected_titles"]
+        persona_suffix = (
+            persona_embedding_suffix(item["persona"]) if item.get("persona") else None
+        )
 
         if use_rrf:
             results = query_courses(
@@ -87,6 +93,7 @@ def evaluate(
                 rerank=use_rerank,
                 llm_filter=use_llm_filter,
                 max_distance=None,
+                persona_query_suffix=persona_suffix or None,
             )
         else:
             results = query_courses(
@@ -95,6 +102,7 @@ def evaluate(
                 rerank=use_rerank,
                 llm_filter=use_llm_filter,
                 max_distance=None,
+                persona_query_suffix=persona_suffix or None,
             )
         retrieved_titles = [m["title"] for m in results["metadatas"][0]]
 

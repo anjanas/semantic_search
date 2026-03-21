@@ -1,0 +1,256 @@
+incident_id,category,query_type,query,answer
+INC-2024-001,kubernetes,root_cause,What was the root cause of incident INC-2024-001 (Production Kubernetes Cluster - Pods CrashLooping)?,"PostgreSQL pod crashed due to OOMKilled (Out of Memory). The database pod had a memory limit of 2Gi but actual usage exceeded this during a batch job execution. When the database went down, all dependent application pods couldn't establish connections and entered CrashLoopBackOff."
+INC-2024-001,kubernetes,resolution,What steps were taken to resolve incident INC-2024-001?,"1. Identified OOMKilled in database pod events: kubectl describe pod postgres-0 -n database
+2. Immediately scaled up memory limit from 2Gi to 4Gi in the StatefulSet
+3. Restarted the PostgreSQL pod to recover service
+4. Application pods automatically recovered once database was accessible
+5. Added resource monitoring alerts for database memory usage"
+INC-2024-001,kubernetes,diagnosis,"In production, we see: Pods restarting every 30-60 seconds; HTTP 503 errors reported by users; kubectl get pods shows CrashLoopBackOff status. What is the most likely root cause?","PostgreSQL pod crashed due to OOMKilled (Out of Memory). The database pod had a memory limit of 2Gi but actual usage exceeded this during a batch job execution. When the database went down, all dependent application pods couldn't establish connections and entered CrashLoopBackOff."
+INC-2024-001,kubernetes,prevention,What prevention measures were recommended after Production Kubernetes Cluster - Pods CrashLooping?,"1. Implement proper resource requests and limits based on actual usage patterns
+2. Set up proactive monitoring and alerting for memory utilization (alert at 80% threshold)
+3. Configure Horizontal Pod Autoscaling (HPA) for application pods
+4. Implement circuit breaker pattern in applications to handle database outages gracefully
+5. Schedule resource-intensive batch jobs during off-peak hours"
+INC-2024-001,kubernetes,impact,What was the impact of the critical incident INC-2024-001?,"Impact: 15% of user requests failed during the 25-minute outage window
+Time to detect: 5 minutes
+Time to resolve: 25 minutes"
+INC-2024-001,kubernetes,summary,"Give a one-paragraph summary of incident INC-2024-001 including category (kubernetes), environment (production), and key technologies (kubernetes, oom, database, crashloop, resource-management).","Title: Production Kubernetes Cluster - Pods CrashLooping
+Category: kubernetes
+Environment: production
+Severity: critical
+Description: Multiple pods across different namespaces are in CrashLoopBackOff state. Application services are intermittently unavailable.
+Root cause: PostgreSQL pod crashed due to OOMKilled (Out of Memory). The database pod had a memory limit of 2Gi but actual usage exceeded this during a batch job execution. When the database went down, all dependent application pods couldn't establish connections and entered CrashLoopBackOff."
+INC-2024-002,cicd,root_cause,What was the root cause of incident INC-2024-002 (CI/CD Pipeline Failing - Docker Build Timeout)?,The Jenkins agent's Docker network was using an outdated DNS resolver that was experiencing issues. npm package downloads were timing out due to DNS resolution failures and slow responses. The DNS server at 8.8.4.4 (configured as secondary) was experiencing regional outages.
+INC-2024-002,cicd,resolution,What steps were taken to resolve incident INC-2024-002?,"1. Updated Jenkins agent Docker daemon configuration
+2. Modified /etc/docker/daemon.json to use primary DNS: 1.1.1.1 and 8.8.8.8
+3. Restarted Docker daemon: sudo systemctl restart docker
+4. Cleared Docker build cache: docker builder prune -a -f
+5. Re-triggered failed pipelines - all succeeded"
+INC-2024-002,cicd,diagnosis,"In ci-cd, we see: Docker build stage times out after 10 minutes; Error message: 'Step timed out after 10 minutes'; Build logs show slow package downloads. What is the most likely root cause?",The Jenkins agent's Docker network was using an outdated DNS resolver that was experiencing issues. npm package downloads were timing out due to DNS resolution failures and slow responses. The DNS server at 8.8.4.4 (configured as secondary) was experiencing regional outages.
+INC-2024-002,cicd,prevention,What prevention measures were recommended after CI/CD Pipeline Failing - Docker Build Timeout?,"1. Configure DNS monitoring for CI/CD infrastructure
+2. Implement Docker layer caching to reduce dependency on external registries
+3. Set up a private npm registry mirror for faster and more reliable builds
+4. Add health checks for external dependencies before starting builds
+5. Configure multiple DNS resolvers with automatic failover"
+INC-2024-002,cicd,impact,What was the impact of the high incident INC-2024-002?,"Impact: 12 deployments blocked, 3-hour delay in releasing critical bug fix
+Time to detect: 15 minutes
+Time to resolve: 45 minutes"
+INC-2024-002,cicd,summary,"Give a one-paragraph summary of incident INC-2024-002 including category (cicd), environment (ci-cd), and key technologies (cicd, docker, dns, jenkins, networking).","Title: CI/CD Pipeline Failing - Docker Build Timeout
+Category: cicd
+Environment: ci-cd
+Severity: high
+Description: Jenkins pipeline consistently failing at Docker build stage with timeout errors. Deployment to staging environment blocked.
+Root cause: The Jenkins agent's Docker network was using an outdated DNS resolver that was experiencing issues. npm package downloads were timing out due to DNS resolution failures and slow responses. The DNS server at 8.8.4.4 (configured as secondary) was experiencing regional outages."
+INC-2024-003,serverless,root_cause,What was the root cause of incident INC-2024-003 (AWS Lambda Cold Start Causing Timeout)?,"Lambda function had a bloated deployment package (245 MB) with unnecessary data science libraries (pandas, numpy, scipy) that were imported at the module level but only used in a separate analytics function. Cold starts required loading all these libraries into memory, causing 9-10 second initialization times."
+INC-2024-003,serverless,resolution,What steps were taken to resolve incident INC-2024-003?,"1. Analyzed Lambda function code and identified unused dependencies
+2. Removed pandas, numpy, and scipy from requirements.txt
+3. Moved analytics logic to a separate Lambda function
+4. Reduced deployment package from 245 MB to 15 MB
+5. Enabled Lambda SnapStart for Java functions (considering migration)
+6. Configured provisioned concurrency for 2 instances during peak hours
+7. Reduced cold start time from 9.8s to 1.2s"
+INC-2024-003,serverless,diagnosis,"In production, we see: Login requests timing out (>10 seconds); CloudWatch logs show cold start duration of 8-12 seconds; Users reporting intermittent login issues. What is the most likely root cause?","Lambda function had a bloated deployment package (245 MB) with unnecessary data science libraries (pandas, numpy, scipy) that were imported at the module level but only used in a separate analytics function. Cold starts required loading all these libraries into memory, causing 9-10 second initialization times."
+INC-2024-003,serverless,prevention,What prevention measures were recommended after AWS Lambda Cold Start Causing Timeout?,"1. Implement dependency analysis in CI/CD pipeline to detect bloated packages
+2. Use Lambda layers for shared dependencies
+3. Set up alerts for cold start duration exceeding threshold
+4. Consider using Provisioned Concurrency for critical functions
+5. Regular audit of Lambda function dependencies
+6. Use lighter-weight alternatives (e.g., orjson instead of pandas for JSON)"
+INC-2024-003,serverless,impact,What was the impact of the medium incident INC-2024-003?,"Impact: Approximately 5% of login attempts failed during the incident window
+Time to detect: 2 hours
+Time to resolve: 3 hours"
+INC-2024-003,serverless,summary,"Give a one-paragraph summary of incident INC-2024-003 including category (serverless), environment (production), and key technologies (aws, lambda, serverless, cold-start, performance).","Title: AWS Lambda Cold Start Causing Timeout
+Category: serverless
+Environment: production
+Severity: medium
+Description: Lambda function handling user authentication experiencing frequent timeouts during cold starts, causing login failures.
+Root cause: Lambda function had a bloated deployment package (245 MB) with unnecessary data science libraries (pandas, numpy, scipy) that were imported at the module level but only used in a separate analytics function. Cold starts required loading all these libraries into memory, causing 9-10 second initialization times."
+INC-2024-004,infrastructure-as-code,root_cause,What was the root cause of incident INC-2024-004 (Terraform Apply Fails - State Lock Acquisition)?,"A previous Jenkins pipeline job was terminated abruptly (killed during execution) while running 'terraform apply'. The job was killed due to a Jenkins controller restart for maintenance, but the Terraform process didn't gracefully release the DynamoDB state lock. The lock remained in DynamoDB with a stale lock ID."
+INC-2024-004,infrastructure-as-code,resolution,What steps were taken to resolve incident INC-2024-004?,"1. Verified no active Terraform processes in Jenkins or developer machines
+2. Checked DynamoDB table for lock entry and confirmed it was stale (2 days old)
+3. Backed up current Terraform state file from S3
+4. Executed: terraform force-unlock <lock-id> after confirming safety
+5. Successfully unlocked the state
+6. Re-ran terraform plan to verify state integrity
+7. Applied pending infrastructure changes successfully"
+INC-2024-004,infrastructure-as-code,diagnosis,"In staging, we see: terraform apply hangs at 'Acquiring state lock'; Error: Error locking state: state already locked; Lock Info shows ID from 2 days ago. What is the most likely root cause?","A previous Jenkins pipeline job was terminated abruptly (killed during execution) while running 'terraform apply'. The job was killed due to a Jenkins controller restart for maintenance, but the Terraform process didn't gracefully release the DynamoDB state lock. The lock remained in DynamoDB with a stale lock ID."
+INC-2024-004,infrastructure-as-code,prevention,What prevention measures were recommended after Terraform Apply Fails - State Lock Acquisition?,"1. Implement proper Jenkins job cleanup hooks to release locks on termination
+2. Set up automated stale lock detection and alerts (locks older than 1 hour)
+3. Configure Terraform state lock timeout to auto-release after 20 minutes
+4. Use Jenkins shared libraries with proper error handling for Terraform operations
+5. Document runbook for force-unlock procedures
+6. Consider implementing DynamoDB TTL for lock items as a safety net"
+INC-2024-004,infrastructure-as-code,impact,What was the impact of the medium incident INC-2024-004?,"Impact: Staging environment updates delayed by 1.5 hours, no production impact
+Time to detect: 30 minutes
+Time to resolve: 1 hour"
+INC-2024-004,infrastructure-as-code,summary,"Give a one-paragraph summary of incident INC-2024-004 including category (infrastructure-as-code), environment (staging), and key technologies (terraform, iac, state-management, dynamodb, jenkins).","Title: Terraform Apply Fails - State Lock Acquisition
+Category: infrastructure-as-code
+Environment: staging
+Severity: medium
+Description: Terraform deployment stuck unable to acquire state lock. Infrastructure changes blocked.
+Root cause: A previous Jenkins pipeline job was terminated abruptly (killed during execution) while running 'terraform apply'. The job was killed due to a Jenkins controller restart for maintenance, but the Terraform process didn't gracefully release the DynamoDB state lock. The lock remained in DynamoDB with a stale lock ID."
+INC-2024-005,networking,root_cause,What was the root cause of incident INC-2024-005 (Nginx Ingress - SSL Certificate Renewal Failed)?,"Let's Encrypt certificate auto-renewal failed because the cert-manager pod couldn't complete the HTTP-01 ACME challenge. Investigation revealed that a recent firewall rule update blocked incoming traffic on port 80 to the ingress controller. The security team had implemented a new WAF rule that inadvertently blocked Let's Encrypt's validation servers (identified as bot traffic). Without access to the ACME challenge endpoint, certificate renewal failed, and the certificate expired."
+INC-2024-005,networking,resolution,What steps were taken to resolve incident INC-2024-005?,"1. Immediately identified firewall rule blocking port 80 Let's Encrypt validation
+2. Coordinated with security team to whitelist Let's Encrypt IP ranges
+3. Updated WAF rules to allow traffic to .well-known/acme-challenge/* path
+4. Manually triggered certificate renewal: kubectl delete certificaterequest -n production
+5. Verified HTTP-01 challenge completed successfully
+6. New certificate issued and automatically deployed by cert-manager
+7. Confirmed HTTPS access restored within 5 minutes"
+INC-2024-005,networking,diagnosis,"In production, we see: Browser showing SSL certificate expired warning; Certificate valid until date shows 3 days ago; HTTPS traffic failing, HTTP redirects not working. What is the most likely root cause?","Let's Encrypt certificate auto-renewal failed because the cert-manager pod couldn't complete the HTTP-01 ACME challenge. Investigation revealed that a recent firewall rule update blocked incoming traffic on port 80 to the ingress controller. The security team had implemented a new WAF rule that inadvertently blocked Let's Encrypt's validation servers (identified as bot traffic). Without access to the ACME challenge endpoint, certificate renewal failed, and the certificate expired."
+INC-2024-005,networking,prevention,What prevention measures were recommended after Nginx Ingress - SSL Certificate Renewal Failed?,"1. Implement alerting for certificate expiration (30, 15, and 7 days before)
+2. Add automated tests for ACME challenge endpoint accessibility
+3. Document Let's Encrypt IP ranges in security policies
+4. Set up staging environment certificate renewals to catch issues early
+5. Configure cert-manager to use DNS-01 challenge instead of HTTP-01 for production
+6. Create pre-expiration tests in synthetic monitoring
+7. Implement security policy review process that includes cert-manager requirements"
+INC-2024-005,networking,impact,What was the impact of the critical incident INC-2024-005?,"Impact: Production website inaccessible for 50 minutes. Estimated 25,000 users affected.
+Time to detect: 10 minutes
+Time to resolve: 50 minutes"
+INC-2024-005,networking,summary,"Give a one-paragraph summary of incident INC-2024-005 including category (networking), environment (production), and key technologies (ssl, certificates, cert-manager, kubernetes, lets-encrypt).","Title: Nginx Ingress - SSL Certificate Renewal Failed
+Category: networking
+Environment: production
+Severity: critical
+Description: SSL certificate for production domain expired. Users seeing 'NET::ERR_CERT_DATE_INVALID' errors. Website inaccessible via HTTPS.
+Root cause: Let's Encrypt certificate auto-renewal failed because the cert-manager pod couldn't complete the HTTP-01 ACME challenge. Investigation revealed that a recent firewall rule update blocked incoming traffic on port 80 to the ingress controller. The security team had implemented a new WAF rule that inadvertently blocked Let's Encrypt's validation servers (identified as bot traffic). Without access to the ACME challenge endpoint, certificate renewal failed, and the certificate expired."
+INC-2024-006,database,root_cause,What was the root cause of incident INC-2024-006 (Redis Cache Cluster - Memory Eviction Storm)?,"A newly deployed analytics feature was storing uncompressed temporary computation results directly in Redis cache with long TTLs (24 hours). Each analytics request generated 5-10MB of temporary data. Over the course of 6 hours, this filled Redis memory to capacity. Redis began aggressively evicting frequently-used session and application cache data to make room, causing a cascade failure where applications had to hit the database for every request."
+INC-2024-006,database,resolution,What steps were taken to resolve incident INC-2024-006?,"1. Identified and immediately stopped the analytics service to prevent further memory pressure
+2. Deleted analytics temporary keys: redis-cli --scan --pattern 'analytics_temp_*' | xargs redis-cli del
+3. Freed up 8GB of memory instantly
+4. Reconfigured analytics service to use database temporary tables instead of Redis
+5. Implemented data compression for remaining Redis storage
+6. Increased Redis cluster memory from 16GB to 32GB per node
+7. Adjusted maxmemory-policy to allkeys-lru with better tuning
+8. Cache hit rate recovered to 93% within 15 minutes"
+INC-2024-006,database,diagnosis,"In production, we see: Application response time increased from 200ms to 3000ms; Redis memory usage at 100%; evicted_keys metric spiking to 10,000/second. What is the most likely root cause?","A newly deployed analytics feature was storing uncompressed temporary computation results directly in Redis cache with long TTLs (24 hours). Each analytics request generated 5-10MB of temporary data. Over the course of 6 hours, this filled Redis memory to capacity. Redis began aggressively evicting frequently-used session and application cache data to make room, causing a cascade failure where applications had to hit the database for every request."
+INC-2024-006,database,prevention,What prevention measures were recommended after Redis Cache Cluster - Memory Eviction Storm?,"1. Implement Redis memory monitoring with alerts at 70%, 85%, and 95% thresholds
+2. Establish Redis key naming conventions and TTL policies
+3. Code review process must include cache storage impact analysis
+4. Use separate Redis clusters for different data types (sessions, cache, temporary data)
+5. Implement automatic key size limits in application code
+6. Regular Redis memory analysis and cleanup jobs
+7. Load testing requirements must include cache impact assessment"
+INC-2024-006,database,impact,What was the impact of the high incident INC-2024-006?,"Impact: Application performance degraded for 1 hour 35 minutes. Slow response times affected all users. No data loss.
+Time to detect: 20 minutes
+Time to resolve: 1 hour 15 minutes"
+INC-2024-006,database,summary,"Give a one-paragraph summary of incident INC-2024-006 including category (database), environment (production), and key technologies (redis, cache, memory, performance, database).","Title: Redis Cache Cluster - Memory Eviction Storm
+Category: database
+Environment: production
+Severity: high
+Description: Redis cluster experiencing massive cache evictions, causing database overload and application slowdown.
+Root cause: A newly deployed analytics feature was storing uncompressed temporary computation results directly in Redis cache with long TTLs (24 hours). Each analytics request generated 5-10MB of temporary data. Over the course of 6 hours, this filled Redis memory to capacity. Redis began aggressively evicting frequently-used session and application cache data to make room, causing a cascade failure where applications had to hit the database for every request."
+INC-2024-007,storage,root_cause,What was the root cause of incident INC-2024-007 (Docker Registry - Disk Space Exhaustion)?,"Docker registry had no garbage collection or cleanup policy implemented. Over 2 years of operation, the registry accumulated thousands of outdated image versions. Old feature branch images, test images, and superseded production images were never cleaned up. The registry stored 8,432 image tags totaling 2TB, with approximately 1.5TB being unused legacy images. No disk space monitoring or automated cleanup was in place."
+INC-2024-007,storage,resolution,What steps were taken to resolve incident INC-2024-007?,"1. Immediately identified top 50 largest and oldest image repositories
+2. Coordinated with dev teams to identify which images were safe to delete
+3. Deleted all images older than 6 months with 'feature-*' and 'test-*' tags
+4. Ran registry garbage collection: docker exec registry bin/registry garbage-collect /etc/docker/registry/config.yml
+5. Freed up 1.1TB of disk space, bringing usage down to 45%
+6. Implemented image retention policy: keep production images for 90 days, feature branches for 14 days
+7. Set up automated daily garbage collection cron job
+8. Configured disk space monitoring with alerts"
+INC-2024-007,storage,diagnosis,"In ci-cd, we see: docker push failing with 'insufficient storage' error; Registry API returning 500 errors; Disk usage at 100% on /var/lib/registry. What is the most likely root cause?","Docker registry had no garbage collection or cleanup policy implemented. Over 2 years of operation, the registry accumulated thousands of outdated image versions. Old feature branch images, test images, and superseded production images were never cleaned up. The registry stored 8,432 image tags totaling 2TB, with approximately 1.5TB being unused legacy images. No disk space monitoring or automated cleanup was in place."
+INC-2024-007,storage,prevention,What prevention measures were recommended after Docker Registry - Disk Space Exhaustion?,"1. Implement automated Docker registry garbage collection (daily/weekly schedule)
+2. Enforce image retention policies based on tags and age
+3. Set up disk space monitoring with alerts at 70% and 85% thresholds
+4. Implement CI/CD pipeline image tagging standards (semantic versioning, branch names)
+5. Use image lifecycle policies to auto-delete old images
+6. Consider using cloud-managed registry services (ECR, GCR, ACR) with built-in lifecycle management
+7. Document image cleanup procedures and responsibilities
+8. Implement storage capacity planning and growth monitoring"
+INC-2024-007,storage,impact,What was the impact of the high incident INC-2024-007?,"Impact: All deployments blocked for 3 hours 45 minutes. 8 production releases delayed.
+Time to detect: 45 minutes
+Time to resolve: 3 hours"
+INC-2024-007,storage,summary,"Give a one-paragraph summary of incident INC-2024-007 including category (storage), environment (ci-cd), and key technologies (docker, registry, storage, disk-space, garbage-collection).","Title: Docker Registry - Disk Space Exhaustion
+Category: storage
+Environment: ci-cd
+Severity: high
+Description: Private Docker registry server out of disk space. Unable to push new container images, blocking all deployments.
+Root cause: Docker registry had no garbage collection or cleanup policy implemented. Over 2 years of operation, the registry accumulated thousands of outdated image versions. Old feature branch images, test images, and superseded production images were never cleaned up. The registry stored 8,432 image tags totaling 2TB, with approximately 1.5TB being unused legacy images. No disk space monitoring or automated cleanup was in place."
+INC-2024-008,monitoring,root_cause,What was the root cause of incident INC-2024-008 (Prometheus Monitoring - High Cardinality Causing OOM)?,"A recently deployed application was instrumented with Prometheus metrics that included high-cardinality labels. The http_requests_total metric included user_id, session_id, and request_id as labels. With 500,000+ unique users and millions of requests, this created an explosion of unique time series (8.5 million for this single metric). Prometheus memory usage grew exponentially as it stored and indexed all these series, leading to OOMKilled crashes every 10-15 minutes. The monitoring system became effectively unusable."
+INC-2024-008,monitoring,resolution,What steps were taken to resolve incident INC-2024-008?,"1. Identified problematic high-cardinality metrics using Prometheus TSDB status API
+2. Immediately added metric_relabel_configs to drop high-cardinality labels
+3. Removed user_id, session_id, and request_id labels from http_requests_total
+4. Kept only necessary labels: method, status_code, endpoint_pattern
+5. Restarted application pods to apply new metric configuration
+6. Prometheus time series count dropped from 15.2M to 45K
+7. Memory usage stabilized at 4GB (down from 28GB+)
+8. Rebuilt Grafana dashboards using corrected metrics
+9. Documented proper metric instrumentation guidelines"
+INC-2024-008,monitoring,diagnosis,"In production, we see: Prometheus pod restarting every 10-15 minutes; OOMKilled events in Kubernetes; Grafana dashboards showing 'No Data'. What is the most likely root cause?","A recently deployed application was instrumented with Prometheus metrics that included high-cardinality labels. The http_requests_total metric included user_id, session_id, and request_id as labels. With 500,000+ unique users and millions of requests, this created an explosion of unique time series (8.5 million for this single metric). Prometheus memory usage grew exponentially as it stored and indexed all these series, leading to OOMKilled crashes every 10-15 minutes. The monitoring system became effectively unusable."
+INC-2024-008,monitoring,prevention,What prevention measures were recommended after Prometheus Monitoring - High Cardinality Causing OOM?,"1. Establish Prometheus metric instrumentation guidelines and review process
+2. Implement cardinality limits and monitoring using prometheus_tsdb_symbol_table_size_bytes
+3. Set up alerts for high cardinality metrics (>10k series per metric)
+4. Use recording rules to pre-aggregate high-cardinality data
+5. Provide developer training on proper metric labels (avoid unique IDs)
+6. Implement automated metric validation in CI/CD pipeline
+7. Use Prometheus federation or Thanos for scalability if needed
+8. Regular cardinality audits using promtool analysis"
+INC-2024-008,monitoring,impact,What was the impact of the high incident INC-2024-008?,"Impact: Monitoring blind spot for 3 hours. Several alerts didn't fire during this period. No application downtime but reduced observability.
+Time to detect: 1 hour
+Time to resolve: 2 hours"
+INC-2024-008,monitoring,summary,"Give a one-paragraph summary of incident INC-2024-008 including category (monitoring), environment (production), and key technologies (prometheus, monitoring, cardinality, memory, observability).","Title: Prometheus Monitoring - High Cardinality Causing OOM
+Category: monitoring
+Environment: production
+Severity: high
+Description: Prometheus server repeatedly crashing due to out-of-memory errors. Monitoring and alerting system unavailable.
+Root cause: A recently deployed application was instrumented with Prometheus metrics that included high-cardinality labels. The http_requests_total metric included user_id, session_id, and request_id as labels. With 500,000+ unique users and millions of requests, this created an explosion of unique time series (8.5 million for this single metric). Prometheus memory usage grew exponentially as it stored and indexed all these series, leading to OOMKilled crashes every 10-15 minutes. The monitoring system became effectively unusable."
+INC-2024-009,database,root_cause,What was the root cause of incident INC-2024-009 (Elasticsearch Cluster - Split Brain Scenario)?,"Network partition caused by misconfigured network policies in Kubernetes. A recent update to NetworkPolicy resources inadvertently blocked inter-node communication between two groups of Elasticsearch pods in different availability zones. The cluster had 7 nodes, but minimum_master_nodes was incorrectly set to 3 (should be 4 for a 7-node cluster to prevent split-brain). When the network partition occurred, the cluster split into two groups: 4 nodes in one partition and 3 in the other. Both groups had enough nodes (≥3) to elect a master, resulting in two separate clusters operating independently."
+INC-2024-009,database,resolution,What steps were taken to resolve incident INC-2024-009?,"1. Immediately stopped all application writes to Elasticsearch to prevent further data inconsistency
+2. Identified network partition cause - incorrect NetworkPolicy blocking AZ-to-AZ traffic
+3. Corrected NetworkPolicy to allow Elasticsearch inter-node communication on ports 9200 and 9300
+4. Shut down the minority partition (3-node group) to prevent data conflicts
+5. Verified network connectivity between all nodes: nc -zv <node-ip> 9300
+6. Reconfigured discovery.zen.minimum_master_nodes to 4 (quorum for 7 nodes)
+7. Restarted nodes in minority partition to rejoin the main cluster
+8. Waited for cluster to fully stabilize and shards to reallocate
+9. Verified data consistency across all indices
+10. Gradually restored application write traffic"
+INC-2024-009,database,diagnosis,"In production, we see: Duplicate cluster masters detected; Application receiving inconsistent search results; Index write failures and rejections. What is the most likely root cause?","Network partition caused by misconfigured network policies in Kubernetes. A recent update to NetworkPolicy resources inadvertently blocked inter-node communication between two groups of Elasticsearch pods in different availability zones. The cluster had 7 nodes, but minimum_master_nodes was incorrectly set to 3 (should be 4 for a 7-node cluster to prevent split-brain). When the network partition occurred, the cluster split into two groups: 4 nodes in one partition and 3 in the other. Both groups had enough nodes (≥3) to elect a master, resulting in two separate clusters operating independently."
+INC-2024-009,database,prevention,What prevention measures were recommended after Elasticsearch Cluster - Split Brain Scenario?,"1. Always set minimum_master_nodes to (N/2) + 1 where N is total number of master-eligible nodes
+2. Implement network monitoring between Elasticsearch nodes
+3. Use discovery.seed_hosts and cluster.initial_master_nodes in Elasticsearch 7.x+
+4. Set up split-brain detection monitoring
+5. Test network policies thoroughly in staging before production deployment
+6. Implement Elasticsearch cluster health checks from multiple nodes
+7. Use dedicated master nodes in production clusters
+8. Configure proper network policies with explicit allow rules for required ports
+9. Regular disaster recovery drills including network partition scenarios"
+INC-2024-009,database,impact,What was the impact of the critical incident INC-2024-009?,"Impact: Data inconsistency for 25 minutes. Search results were inconsistent. Some writes were duplicated or lost. Required manual data reconciliation post-incident.
+Time to detect: 25 minutes
+Time to resolve: 2 hours 30 minutes"
+INC-2024-009,database,summary,"Give a one-paragraph summary of incident INC-2024-009 including category (database), environment (production), and key technologies (elasticsearch, split-brain, networking, distributed-systems, data-consistency).","Title: Elasticsearch Cluster - Split Brain Scenario
+Category: database
+Environment: production
+Severity: critical
+Description: Elasticsearch cluster split into two separate clusters, each believing itself to be primary. Data inconsistency and indexing failures occurring.
+Root cause: Network partition caused by misconfigured network policies in Kubernetes. A recent update to NetworkPolicy resources inadvertently blocked inter-node communication between two groups of Elasticsearch pods in different availability zones. The cluster had 7 nodes, but minimum_master_nodes was incorrectly set to 3 (should be 4 for a 7-node cluster to prevent split-brain). When the network partition occurred, the cluster split into two groups: 4 nodes in one partition and 3 in the other. Both groups had enough nodes (≥3) to elect a master, resulting in two separate clusters operating independently."
+INC-2024-010,cicd,root_cause,What was the root cause of incident INC-2024-010 (GitHub Actions - Self-Hosted Runner Disk Filling Up)?,"Self-hosted GitHub Actions runners were not properly cleaning up Docker artifacts after workflow runs. Each build left behind Docker images, containers, volumes, and build cache. Over 3 months of operation without cleanup, accumulated artifacts consumed 475GB of 500GB available disk space. The GitHub Actions runner cleanup service was disabled during initial setup and never re-enabled. Workflows that failed mid-execution were particularly problematic, as they left containers and volumes in partially built states."
+INC-2024-010,cicd,resolution,What steps were taken to resolve incident INC-2024-010?,"1. Immediately ran Docker cleanup on all runner nodes: docker system prune -a -f --volumes
+2. Freed up 380GB of disk space (down to 20% usage)
+3. Re-enabled GitHub Actions built-in cleanup service
+4. Configured post-job cleanup hook in workflow files
+5. Implemented automated daily cleanup cron: 0 2 * * * docker system prune -f --volumes --filter 'until=24h'
+6. Set up Docker storage limits: dm.basesize=20GB
+7. Configured Docker daemon to automatically remove stopped containers
+8. Added disk space checks at start of each workflow
+9. Created monitoring dashboard for runner disk usage"
+INC-2024-010,cicd,diagnosis,"In ci-cd, we see: Builds failing with 'No space left on device' errors; Runner disk usage at 95%+; Slow build times due to disk I/O bottleneck. What is the most likely root cause?","Self-hosted GitHub Actions runners were not properly cleaning up Docker artifacts after workflow runs. Each build left behind Docker images, containers, volumes, and build cache. Over 3 months of operation without cleanup, accumulated artifacts consumed 475GB of 500GB available disk space. The GitHub Actions runner cleanup service was disabled during initial setup and never re-enabled. Workflows that failed mid-execution were particularly problematic, as they left containers and volumes in partially built states."
+INC-2024-010,cicd,prevention,What prevention measures were recommended after GitHub Actions - Self-Hosted Runner Disk Filling Up?,"1. Enable automatic cleanup in GitHub Actions runner configuration
+2. Implement pre-job disk space check that fails fast if space < 20%
+3. Set up automated Docker cleanup cron jobs on all runner nodes
+4. Configure Docker daemon.json with storage limits and auto-cleanup options
+5. Monitor runner disk usage with alerts at 70%, 85%, 90%
+6. Use ephemeral runners when possible (spin up fresh VMs for each job)
+7. Implement workflow best practices: explicit cleanup steps in jobs
+8. Regular runner maintenance windows for deep cleanup
+9. Consider using GitHub-hosted runners for non-sensitive workloads"
+INC-2024-010,cicd,impact,What was the impact of the medium incident INC-2024-010?,"Impact: 15-20 builds failed over 3 hours. Development velocity slowed. No production impact.
+Time to detect: 1 hour
+Time to resolve: 2 hours"
+INC-2024-010,cicd,summary,"Give a one-paragraph summary of incident INC-2024-010 including category (cicd), environment (ci-cd), and key technologies (github-actions, cicd, docker, disk-space, cleanup).","Title: GitHub Actions - Self-Hosted Runner Disk Filling Up
+Category: cicd
+Environment: ci-cd
+Severity: medium
+Description: Self-hosted GitHub Actions runners running out of disk space, causing build failures and slow performance.
+Root cause: Self-hosted GitHub Actions runners were not properly cleaning up Docker artifacts after workflow runs. Each build left behind Docker images, containers, volumes, and build cache. Over 3 months of operation without cleanup, accumulated artifacts consumed 475GB of 500GB available disk space. The GitHub Actions runner cleanup service was disabled during initial setup and never re-enabled. Workflows that failed mid-execution were particularly problematic, as they left containers and volumes in partially built states."

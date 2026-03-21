@@ -20,7 +20,7 @@ reportlab>=4.0.0
 # PDF reading (src/root_cause_data.py)
 pypdf>=3.0.0
 
-# ChromaDB vector database (src/chromadb_setup.py)
+# ChromaDB vector database (src/courses/ingestion/chromadb_setup.py; persist: db/chromadb)
 chromadb>=0.4.0
 sentence-transformers>=2.2.0
 

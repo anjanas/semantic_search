@@ -15,6 +15,8 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
+# Repo root (parent of tests/)
+ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+cd "$ROOT"
 
-.venv/bin/python src/query_courses_cli.py "$@"
+exec "$ROOT/.venv/bin/python" "$ROOT/src/courses/retrieval/query_courses_cli.py" "$@"

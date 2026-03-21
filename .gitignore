@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 data/.cache/
 data/chromadb/
+db/chromadb/
+db/.cache/

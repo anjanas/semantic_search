@@ -2511,3 +2511,5 @@ Threat modeling: identify risks before they become incidents.
 Authentication: passwords, OAuth, OIDC, and MFA. Implement secure auth.
 
 ",4 weeks,Beginner
+Lisa Park,Python Automation for Engineers,"Build automation pipelines and scripts for testing, deployment, and infrastructure. Learn shell scripting, Python for operations, CI/CD hooks, and basic monitoring. Includes hands-on labs and a capstone automation project.",8 weeks,Intermediate
+Rusty Morgan,Cloud Operations for SREs,"Build reliability into services with observability, incident response, and automation. Covers SLIs, SLOs, on-call practices, and runbooks. Hands-on labs with real-world scenarios.",6 weeks,Intermediate
